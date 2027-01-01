@@ -3,26 +3,26 @@ part "제어 보드" {
   bought
   material "FR4" (density: 1850 kg/m3)
   color "#2f7d5b"
-  designation "70 x 50 mm perfboard, ESP32-C3 SuperMini, 5 V buck, SGP40"
+  designation "50 x 70 mm perfboard, ESP32-C3 SuperMini, 5 V buck, SGP40"
 
-  sketch pcb_plan on xy(313 mm) {
-    o = rect(70 mm, 50 mm, center: [20 mm, 88 mm], corner: 2 mm)
-    holes = repeat(circle(d: 2.4 mm), at: grid(center: [20 mm, 88 mm], count: [2, 2], step: [64 mm, 44 mm]))
+  sketch pcb_plan on xz(78 mm) {
+    o = rect(50 mm, 70 mm, center: [-104 mm, 65 mm], corner: 2 mm)
+    holes = repeat(circle(d: 2.4 mm), at: grid(center: [-104 mm, 65 mm], count: [2, 2], step: [44 mm, 64 mm]))
     pcb = o - holes
   }
-  pcb = extrude(pcb_plan, 1.6 mm)
-  sketch esp_plan on pcb.top { esp = rect(22.5 mm, 18 mm, center: [36 mm, 90 mm]) }
-  esp = extrude(esp_plan, 4 mm)
-  sketch buck_plan on pcb.top { buck = rect(22 mm, 17 mm, center: [4 mm, 96 mm]) }
-  buck = extrude(buck_plan, 5 mm)
-  sketch header_plan on pcb.top { header = rect(10 mm, 6 mm, center: [6 mm, 74 mm]) }
-  header = extrude(header_plan, 11 mm)
-  sketch voc_plan on pcb.top { voc = rect(15 mm, 11 mm, center: [22 mm, 72 mm]) }
-  voc = extrude(voc_plan, 3 mm)
-  color voc.top "#7a4fa3"
-  color esp.top "#3b5f8f"
-  color buck.top "#3b5f8f"
-  color header.top "#f2f2ef"
+  pcb = extrude(pcb_plan, 1.6 mm, down: true)
+  sketch esp_plan on xz(76.4 mm) { esp = rect(18 mm, 22.5 mm, center: [-104 mm, 82 mm]) }
+  esp = extrude(esp_plan, 4 mm, down: true)
+  sketch buck_plan on xz(76.4 mm) { buck = rect(17 mm, 22 mm, center: [-104 mm, 50 mm]) }
+  buck = extrude(buck_plan, 5 mm, down: true)
+  sketch header_plan on xz(76.4 mm) { header = rect(6 mm, 10 mm, center: [-88 mm, 48 mm]) }
+  header = extrude(header_plan, 11 mm, down: true)
+  sketch voc_plan on xz(76.4 mm) { voc = rect(11 mm, 15 mm, center: [-87 mm, 68 mm]) }
+  voc = extrude(voc_plan, 3 mm, down: true)
+  color voc.back "#7a4fa3"
+  color esp.back "#3b5f8f"
+  color buck.back "#3b5f8f"
+  color header.back "#f2f2ef"
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

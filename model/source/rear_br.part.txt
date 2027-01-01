@@ -1,0 +1,42 @@
+partdown 3
+part "뒤 몸체 (아래 오른쪽)" {
+  material "PETG"
+  color "#5a5f66"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  sketch plan on xz(-75 mm) { outline = rect(304 mm, 344 mm, center: [0, 172 mm], corner: 12 mm) }
+  // Whole rear shell
+  body = extrude(plan, 114 mm)
+  hollow = shell(open: body.front, wall: 3 mm)
+  // Keep one quarter, so it fits a 256 mm bed
+  sketch side_cut_plan on xz(-75 mm) { r = rect(200 mm, 400 mm, center: [-100 mm, 172 mm]) }
+  side_cut = cut(side_cut_plan)
+  sketch level_cut_plan on xz(-75 mm) { r = rect(400 mm, 200 mm, center: [0, 272 mm]) }
+  level_cut = cut(level_cut_plan)
+  // Air inlet, a quarter of the hole
+  sketch inlet_plan on xz(-75 mm) { opening = circle(d: 69 mm, center: [0, 172 mm]) }
+  inlet = cut(inlet_plan)
+  collar_hole = hole(xz(-72 mm), at: [38 mm, 134 mm], d: 3.4 mm)
+  // Sloped ledge presses on the filter's edge through foam, and prints without supports
+  sketch level_ledge_plan on yz { t = polygon([[37 mm, 3 mm], [37 mm, 20.5 mm], [40 mm, 20.5 mm], [57.5 mm, 3 mm]]) }
+  level_ledge = extrude(level_ledge_plan, 145 mm)
+  sketch side_ledge_plan on xy(172 mm) { t = polygon([[149 mm, 37 mm], [136.5 mm, 37 mm], [136.5 mm, 40 mm], [149 mm, 52.5 mm]]) }
+  side_ledge = extrude(side_ledge_plan, 165 mm, down: true)
+  // Column takes the front screw, and holds the filter up
+  sketch column_plan on xz(-72 mm) { c = rect(12 mm, 9.5 mm, center: [95 mm, 7.75 mm]) }
+  column = extrude(column_plan, 111 mm)
+  insert = hole(xz(39 mm), at: [95 mm, 7.75 mm], d: 4 mm, depth: 8 mm)
+  // Blocks that screw the quarters together
+  sketch tie_plan on xz(-72 mm) {
+    beside = rect(12 mm, 14 mm, center: [6 mm, 102 mm])
+    stacked = rect(14 mm, 12 mm, center: [75 mm, 166 mm])
+  }
+  ties = extrude(tie_plan, 35 mm)
+  beside_insert = hole(yz(8 mm), at: [65 mm, 102 mm], d: 4 mm, depth: 8 mm)
+  stacked_insert = hole(xy(172 mm), at: [75 mm, 65 mm], d: 4 mm, depth: 8 mm)
+  frame foot_spot = place(origin: [125 mm, 60 mm, 0], z: [0, 0, -1])
+  frame tray_spot = place(origin: [72.3 mm, 37 mm, 92.5 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [100 mm, 75 mm, 72 mm], z: [0, 1, 0])
+}

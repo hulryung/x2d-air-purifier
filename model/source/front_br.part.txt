@@ -1,0 +1,61 @@
+partdown 3
+part "앞 몸체 (아래 오른쪽)" {
+  material "PETG"
+  color "#e9e5dc"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  sketch plan on xz(39 mm) { outline = rect(304 mm, 344 mm, center: [0, 172 mm], corner: 12 mm) }
+  // Whole front shell
+  body = extrude(plan, 47 mm)
+  bevel = chamfer(edges(body.front, body.sides), 3 mm)
+  hollow = shell(open: body.back, wall: 3 mm)
+  // Keep one quarter, so it fits a 256 mm bed
+  sketch side_cut_plan on xz(39 mm) { r = rect(200 mm, 400 mm, center: [-100 mm, 172 mm]) }
+  side_cut = cut(side_cut_plan)
+  sketch level_cut_plan on xz(39 mm) { r = rect(400 mm, 200 mm, center: [0, 272 mm]) }
+  level_cut = cut(level_cut_plan)
+  // why: gaps stay under 6 mm so a finger should not reach the fan.
+  sketch grille_plan on xz(86 mm) {
+    r0 = circle(r: 14 mm + 5.5 mm, center: [0, 172 mm]) - circle(r: 14 mm, center: [0, 172 mm])
+    r1 = circle(r: 22.1 mm + 5.5 mm, center: [0, 172 mm]) - circle(r: 22.1 mm, center: [0, 172 mm])
+    r2 = circle(r: 30.2 mm + 5.5 mm, center: [0, 172 mm]) - circle(r: 30.2 mm, center: [0, 172 mm])
+    r3 = circle(r: 38.3 mm + 5.5 mm, center: [0, 172 mm]) - circle(r: 38.3 mm, center: [0, 172 mm])
+    r4 = circle(r: 46.4 mm + 5.5 mm, center: [0, 172 mm]) - circle(r: 46.4 mm, center: [0, 172 mm])
+    r5 = circle(r: 54.5 mm + 5.5 mm, center: [0, 172 mm]) - circle(r: 54.5 mm, center: [0, 172 mm])
+    r6 = circle(r: 62.6 mm + 5.5 mm, center: [0, 172 mm]) - circle(r: 62.6 mm, center: [0, 172 mm])
+    joints_bar = rect(144 mm, 7 mm, center: [0, 172 mm]) + rect(7 mm, 144 mm, center: [0, 172 mm])
+    diagonal = polygon([[1.1 mm, 173.1 mm], [52.1 mm, 122.1 mm], [49.9 mm, 119.9 mm], [-1.1 mm, 170.9 mm]])
+    open = r0 + r1 + r2 + r3 + r4 + r5 + r6 - joints_bar - diagonal
+  }
+  grille = cut(grille_plan, depth: 4 mm)
+  fan_hole = hole(xz(86 mm), at: [62.25 mm, 109.75 mm], d: 5.2 mm, depth: 4 mm)
+  // Sloped ledge presses on the filter's edge through foam, and prints without supports
+  sketch level_ledge_plan on yz { t = polygon([[-39 mm, 3 mm], [-39 mm, 20.5 mm], [-42 mm, 20.5 mm], [-59.5 mm, 3 mm]]) }
+  level_ledge = extrude(level_ledge_plan, 145 mm)
+  sketch side_ledge_plan on xy(172 mm) { t = polygon([[149 mm, -39 mm], [136.5 mm, -39 mm], [136.5 mm, -42 mm], [149 mm, -54.5 mm]]) }
+  side_ledge = extrude(side_ledge_plan, 165 mm, down: true)
+  // Column for the long front screw
+  sketch column_plan on xz(39 mm) { c = rect(12 mm, 9.5 mm, center: [95 mm, 7.75 mm]) }
+  column = extrude(column_plan, 45 mm)
+  screw_hole = hole(xz(86 mm), at: [95 mm, 7.75 mm], d: 3.4 mm, counterbore_d: 6.6 mm, counterbore_depth: 35 mm)
+  frame front_head = place(origin: [95 mm, -51 mm, 7.75 mm], z: [0, -1, 0])
+  // Blocks that screw the quarters together
+  sketch tie_plan on xz(83 mm) {
+    beside = rect(12 mm, 14 mm, center: [6 mm, 87 mm])
+    stacked = rect(14 mm, 12 mm, center: [88 mm, 166 mm])
+  }
+  ties = extrude(tie_plan, 14 mm, down: true)
+  beside_insert = hole(yz(8 mm), at: [-76 mm, 87 mm], d: 4 mm, depth: 8 mm)
+  stacked_insert = hole(xy(172 mm), at: [88 mm, -76 mm], d: 4 mm, depth: 8 mm)
+  // Window for the air quality screen
+  sketch screen_plan on xz(86 mm) { window = rect(25 mm, 14 mm, center: [110 mm, 75 mm], corner: 1.5 mm) }
+  screen_window = cut(screen_plan, depth: 4 mm)
+  sketch screen_rib_plan on xz(83 mm) { ribs = repeat(rect(1.6 mm, 26 mm), at: [[95 mm, 74 mm], [125 mm, 74 mm]]) }
+  screen_ribs = extrude(screen_rib_plan, 5 mm, down: true)
+  // Button with light ring
+  button_hole = hole(xz(86 mm), at: [110 mm, 40 mm], d: 12.2 mm, depth: 4 mm)
+  frame foot_spot = place(origin: [125 mm, -70 mm, 0], z: [0, 0, -1])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [100 mm, -86 mm, 72 mm], z: [0, -1, 0])
+}

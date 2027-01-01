@@ -1,27 +1,16 @@
 partdown 3
-part "샤오미 원통 필터" {
+part "CFX-C100D 필터" {
   bought
   material "Filter media" (density: 180 kg/m3)
   color "#8fa69a"
-  designation "Xiaomi M8R-FLH 200 x 293 mm"
+  designation "CFX-C100D 289 x 318 x 58 mm"
 
-  param d = 200 mm in 198..202 mm "바깥지름"
-  param h = 293 mm in 290..296 mm "높이"
-  // rough: the core diameter is not published, 140 is a guess. Nothing touches it.
-  param core = 140 mm in 120..150 mm "속 빈 지름 (추정)"
-
-  sketch plan on xy(7 mm) { disc = circle(d: d, center: [0, -14 mm]) }
-  media = extrude(plan, h)
-  sketch core_plan on media.top { core_hole = circle(d: core, center: [0, -14 mm]) }
-  core_hole = cut(core_plan, depth: h - 8 mm)
-  // Plastic end rings stand proud of the media
-  sketch waist_plan on xy(288 mm) {
-    o = circle(d: d + 2 mm, center: [0, -14 mm])
-    i = circle(d: d - 5 mm, center: [0, -14 mm])
-    band = o - i
-  }
-  waist_cut = cut(waist_plan, depth: 269 mm)
-  color media.top "#f2f2ef"
-
+  param thick = 58 mm in 50..60 mm "두께"
+  sketch plan on xz(-22 mm) { o = rect(289 mm, 318 mm, center: [0, 172 mm]) }
+  media = extrude(plan, thick)
+  // rough: pleats are only hinted at
+  sketch pleat_plan on media.front { p = repeat(rect(3 mm, 290 mm), at: row(from: [-126 mm, 172 mm], to: [126 mm, 172 mm], count: 29)) }
+  pleats = cut(pleat_plan, depth: 4 mm)
+  color media.front "#f2f2ef"
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

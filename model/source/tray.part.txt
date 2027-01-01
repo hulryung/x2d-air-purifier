@@ -1,0 +1,20 @@
+partdown 3
+part "활성탄 칸" {
+  material "PETG"
+  color "#d9622b"
+  made by print(walls: 2, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  param depth = 12 mm in 10..12 mm "두께"
+  sketch plan on xy { o = rect(144.3 mm, 158.8 mm, corner: 1 mm) }
+  tray = extrude(plan, depth)
+  // Four cells, so the pellets settle less when it stands up
+  sketch cell_plan on tray.top { cells = repeat(rect(69.2 mm, 76.4 mm), at: grid(center: [0, 0], count: [2, 2], step: [71.2 mm, 78.4 mm])) }
+  cells = cut(cell_plan, depth: depth - 1.6 mm)
+  // why: 2.2 mm slits hold 4 mm pellets.
+  sketch slit_plan on tray.bottom { slits = repeat(slot(from: [0, -15 mm], to: [0, 15 mm], width: 2.2 mm), at: grid(center: [0, 0], count: [30, 4], step: [4.6 mm, 38 mm])) }
+  slits = cut(slit_plan, depth: 2 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(tray.bottom, at: [0, 0])
+}
