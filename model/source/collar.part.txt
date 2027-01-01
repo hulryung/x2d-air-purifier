@@ -9,22 +9,22 @@ part "호스 연결구" {
   param length = 32 mm in 20..50 mm "끼우는 길이"
 
   // Flange against the back wall
-  sketch flange_plan on xz(-75 mm) { plate = rect(92 mm, 92 mm, center: [0, 172 mm], corner: 12 mm) }
+  sketch flange_plan on xz(-46 mm) { plate = rect(92 mm, 92 mm, center: [0, 121 mm], corner: 12 mm) }
   flange = extrude(flange_plan, 6 mm, down: true)
   // Spigot for the hose
-  sketch spigot_plan on flange.back { tube = circle(d: hose_d, center: [0, 172 mm]) }
+  sketch spigot_plan on flange.back { tube = circle(d: hose_d, center: [0, 121 mm]) }
   spigot = extrude(spigot_plan, length)
   // Small bead keeps the clamp from slipping off
-  sketch bead_plan on flange.back { bead = circle(d: hose_d + 1.2 mm, center: [0, 172 mm]) }
+  sketch bead_plan on flange.back { bead = circle(d: hose_d + 1.2 mm, center: [0, 121 mm]) }
   bead = extrude(bead_plan, 3 mm, from: length - 5 mm)
   bead_bevel = chamfer(edges(bead, circular, convex), 0.5 mm)
   // Air passage
-  sketch bore_plan on spigot.end { bore = circle(d: 69 mm, center: [0, 172 mm]) }
+  sketch bore_plan on spigot.end { bore = circle(d: 69 mm, center: [0, 121 mm]) }
   bore = cut(bore_plan)
   // M3 screws cut their own thread here
-  pilots = hole(flange.back, at: grid(center: [0, 172 mm], count: [2, 2], step: [76 mm, 76 mm]), d: 2.7 mm)
+  pilots = hole(flange.back, at: grid(center: [0, 121 mm], count: [2, 2], step: [76 mm, 76 mm]), d: 2.7 mm)
 
   frame screw_spots = axis(pilots, at: flange.front)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame print_bed = place(origin: [0, 75 mm, 172 mm], z: [0, -1, 0])
+  frame print_bed = place(origin: [0, 46 mm, 121 mm], z: [0, -1, 0])
 }

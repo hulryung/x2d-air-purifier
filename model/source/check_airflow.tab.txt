@@ -15,14 +15,9 @@
   "position": "0 mm"
  },
  "faint": [
-  "rear_tl",
-  "rear_tr",
-  "rear_bl",
-  "rear_br",
-  "front_tl",
-  "front_tr",
-  "front_bl",
-  "front_br"
+  "rear",
+  "front",
+  "cover"
  ],
  "let": {
   "s": "speed / 100",
@@ -32,7 +27,7 @@
   "area": "pi * bore^2 / 4",
   "losses": "3 + 0.08 * hose / bore",
   "a": "0.5 * 1.15 kg/m3 * losses / area^2",
-  "b": "(clog * 0.25 + 0.04) * 1 Pa * 3600 s / 1 m3 + s * p0 / q0",
+  "b": "(clog * 0.35 + 0.1) * 1 Pa * 3600 s / 1 m3 + s * p0 / q0",
   "c": "s^2 * p0",
   "flow": "(sqrt(b^2 + 4 * a * c) - b) / (2 * a)",
   "chamber": "0.045 m3",
@@ -104,8 +99,8 @@
   {
    "path": [
     "bore * 0.42 * (2 * u - 1)",
-    "150 mm - 78 mm * t",
-    "172 mm + bore * 0.4 * sin(u * 1300 deg)"
+    "121 mm - 78 mm * t",
+    "121 mm + bore * 0.4 * sin(u * 1300 deg)"
    ],
    "speed": "wind",
    "lines": 14,
@@ -113,9 +108,9 @@
   },
   {
    "path": [
-    "-50 mm + 50 mm * sin(u * 1700 deg)",
-    "70 mm - 110 mm * t",
-    "172 mm + (2 * u - 1) * (35 mm + 105 mm * t)"
+    "-40 mm + 40 mm * sin(u * 1700 deg)",
+    "42 mm - 82 mm * t",
+    "121 mm + (2 * u - 1) * (35 mm + 55 mm * t)"
    ],
    "speed": "wind * 0.3",
    "lines": 16,
@@ -125,7 +120,7 @@
    "path": [
     "45 mm * (2 * u - 1)",
     "-40 mm - 190 mm * t",
-    "172 mm + 45 mm * sin(u * 900 deg)"
+    "143.5 mm + 45 mm * sin(u * 900 deg)"
    ],
    "speed": "wind * 0.5",
    "lines": 14,

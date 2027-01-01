@@ -6,16 +6,16 @@ part "공기 상태 화면" {
   designation "0.96 inch OLED 128 x 64, SSD1306, I2C"
 
   // Circuit board behind the hood wall
-  sketch pcb_plan on xz(80.4 mm) { pcb = rect(27.4 mm, 27.8 mm, center: [110 mm, 74 mm]) }
+  sketch pcb_plan on xz(80.4 mm) { pcb = rect(27.4 mm, 27.8 mm, center: [-14 mm, 48 mm]) }
   pcb = extrude(pcb_plan, 1.2 mm, down: true)
   // Glass sits against the window
-  sketch glass_plan on xz(80.4 mm) { glass = rect(26.6 mm, 19 mm, center: [110 mm, 75 mm]) }
+  sketch glass_plan on xz(80.4 mm) { glass = rect(26.6 mm, 19 mm, center: [-14 mm, 49 mm]) }
   glass = extrude(glass_plan, 2.4 mm)
-  sketch lit_plan on glass.front { lit = rect(21.7 mm, 10.9 mm, center: [110 mm, 75 mm]) }
+  sketch lit_plan on glass.front { lit = rect(21.7 mm, 10.9 mm, center: [-14 mm, 49 mm]) }
   lit = extrude(lit_plan, 0.3 mm)
   sketch words_plan on lit.front {
-    big = text("PM2.5  8", height: 3.2 mm, font: bold, at: [110 mm, 76 mm], align: center)
-    small = text("VOC 95", height: 2.4 mm, font: sans, at: [110 mm, 71.2 mm], align: center)
+    big = text("PM2.5  8", height: 3.2 mm, font: bold, at: [-14 mm, 50 mm], align: center)
+    small = text("VOC 95", height: 2.4 mm, font: sans, at: [-14 mm, 45.2 mm], align: center)
   }
   words = extrude(words_plan, 0.1 mm)
   color glass.front "#14181c"

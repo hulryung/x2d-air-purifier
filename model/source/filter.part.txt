@@ -1,15 +1,15 @@
 partdown 3
-part "CFX-C100D 필터" {
+part "자동차 에어컨 필터" {
   bought
   material "Filter media" (density: 180 kg/m3)
   color "#8fa69a"
-  designation "CFX-C100D 289 x 318 x 58 mm"
+  designation "225 x 205 x 30 mm, 97133-D1000 type"
 
-  param thick = 58 mm in 50..60 mm "두께"
-  sketch plan on xz(-22 mm) { o = rect(289 mm, 318 mm, center: [0, 172 mm]) }
+  param thick = 30 mm in 28..35 mm "두께"
+  sketch plan on xz(2.3 mm) { o = rect(225 mm, 205 mm, center: [0, 121 mm]) }
   media = extrude(plan, thick)
   // rough: pleats are only hinted at
-  sketch pleat_plan on media.front { p = repeat(rect(3 mm, 290 mm), at: row(from: [-126 mm, 172 mm], to: [126 mm, 172 mm], count: 29)) }
+  sketch pleat_plan on media.front { p = repeat(rect(3 mm, 186 mm), at: row(from: [-99 mm, 121 mm], to: [99 mm, 121 mm], count: 23)) }
   pleats = cut(pleat_plan, depth: 4 mm)
   color media.front "#f2f2ef"
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])

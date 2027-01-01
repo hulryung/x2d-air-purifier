@@ -1,0 +1,36 @@
+partdown 3
+part "뒤 몸체" {
+  material "PETG"
+  color "#5a5f66"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: 240 x 242 prints in one piece on a 256 mm bed.
+  sketch plan on xz(-46 mm) { outline = rect(240 mm, 242 mm, center: [0, 121 mm], corner: 12 mm) }
+  // Outer body
+  body = extrude(plan, 85 mm)
+  hollow = shell(open: body.front, wall: 3 mm)
+  // Air inlet from the printer
+  sketch inlet_plan on xz(-43 mm) { opening = circle(d: 69 mm, center: [0, 121 mm]) }
+  inlet = cut(inlet_plan, depth: 4 mm)
+  collar_holes = hole(xz(-43 mm), depth: 4 mm, at: grid(center: [0, 121 mm], count: [2, 2], step: [76 mm, 76 mm]), d: 3.4 mm)
+  // Sloped ledge presses on the filter's edge through foam, and prints without supports
+  sketch bottom_ledge_plan on yz { t = polygon([[13 mm, 3 mm], [13 mm, 27.5 mm], [16 mm, 27.5 mm], [40.5 mm, 3 mm]]) }
+  bottom_ledge = extrude(bottom_ledge_plan, 226 mm, both: true)
+  sketch top_ledge_plan on yz { t = polygon([[13 mm, 239 mm], [13 mm, 214.5 mm], [16 mm, 214.5 mm], [40.5 mm, 239 mm]]) }
+  top_ledge = extrude(top_ledge_plan, 226 mm, both: true)
+  sketch left_ledge_plan on xy(121 mm) { t = polygon([[-117 mm, 13 mm], [-104.5 mm, 13 mm], [-104.5 mm, 16 mm], [-117 mm, 28.5 mm]]) }
+  left_ledge = extrude(left_ledge_plan, 228 mm, both: true)
+  sketch right_ledge_plan on xy(121 mm) { t = polygon([[117 mm, 13 mm], [104.5 mm, 13 mm], [104.5 mm, 16 mm], [117 mm, 28.5 mm]]) }
+  right_ledge = extrude(right_ledge_plan, 228 mm, both: true)
+  // Columns take the front screws, and hold the filter up
+  sketch column_plan on xz(-43 mm) { c = repeat(rect(12 mm, 11.5 mm), at: [[-85 mm, 8.75 mm], [85 mm, 8.75 mm], [-85 mm, 233.25 mm], [85 mm, 233.25 mm]]) }
+  columns = extrude(column_plan, 82 mm)
+  // M3 heat-set inserts
+  inserts = hole(xz(39 mm), at: [[-85 mm, 8.5 mm], [85 mm, 8.5 mm], [-85 mm, 233.5 mm], [85 mm, 233.5 mm]], d: 4 mm, depth: 8 mm)
+
+  frame foot_l = place(origin: [-95 mm, 26 mm, 0], z: [0, 0, -1])
+  frame foot_r = place(origin: [95 mm, 26 mm, 0], z: [0, 0, -1])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 46 mm, 121 mm], z: [0, 1, 0])
+}

@@ -4,22 +4,16 @@
  "show": "build",
  "format": "4.163",
  "inputs": [
-  "tray.depth = 12 mm",
-  "filter.thick = 58 mm",
+  "filter.thick = 30 mm",
   "collar.hose_d = 74.4 mm"
  ],
  "buy": [
   {
    "name": "{material} 필라멘트",
    "parts": [
-    "rear_tl.part",
-    "rear_tr.part",
-    "rear_bl.part",
-    "rear_br.part",
-    "front_tl.part",
-    "front_tr.part",
-    "front_bl.part",
-    "front_br.part",
+    "rear.part",
+    "front.part",
+    "cover.part",
     "collar.part",
     "tray.part"
    ],
@@ -30,21 +24,20 @@
   },
   {
    "name": "M3 인서트 너트 (외경 4.5~5 mm, 길이 4~5 mm)",
-   "count": 12
+   "count": 4
   },
   {
    "name": "알갱이 활성탄 (지름 4 mm 정도)",
-   "note": "활성탄 칸을 채우면 약 400 g. 필터에 활성탄이 충분하면 비워 둬도 됩니다.",
+   "note": "활성탄 칸을 채우면 약 200 g. PLA, PETG만 출력하면 비워 둬도 됩니다.",
    "count": 1
   },
   {
-   "name": "얇은 부직포 300 x 330 mm",
+   "name": "얇은 부직포 230 x 210 mm",
    "note": "활성탄 위를 덮어 가루를 막습니다.",
    "count": 1
   },
   {
-   "name": "팬용 탭 나사 M5 x 10 mm",
-   "note": "팬에 들어 있으면 그것을 씁니다.",
+   "name": "팬용 탭 나사 M5 x 12~16 mm",
    "count": 4
   },
   {
@@ -63,7 +56,12 @@
   },
   {
    "name": "폼 테이프 10 x 5 mm",
-   "note": "필터 앞뒤 테두리용, 약 2.6 m",
+   "note": "필터 뒤 테두리용, 약 0.9 m. 두께 35 mm 필터는 앞에도 씁니다.",
+   "count": 1
+  },
+  {
+   "name": "폼 테이프 10 x 10 mm",
+   "note": "필터 앞 테두리용, 약 0.9 m",
    "count": 1
   },
   {
@@ -117,85 +115,10 @@
  ],
  "steps": [
   {
-   "title": "인서트 너트 12개 넣기",
-   "note": "인두는 220~240 °C 정도로 맞추고 천천히 누릅니다.\n뒤 몸체 네 조각에 8개, 앞 몸체 세 조각에 4개입니다. 앞 몸체의 왼쪽 위 조각에는 없습니다.\n인두와 막 넣은 너트는 뜨거우니 만지지 마세요.",
+   "title": "인서트 너트 4개 넣기",
+   "note": "뒤 몸체 앞쪽 가장자리의 구멍 네 곳에 넣습니다.\n인두는 220~240 °C 정도로 맞추고 천천히 누릅니다.\n인두와 막 넣은 너트는 뜨거우니 만지지 마세요.",
    "show": [
-    "rear_tl",
-    "rear_tr",
-    "rear_bl",
-    "rear_br",
-    "front_tr",
-    "front_bl",
-    "front_br"
-   ]
-  },
-  {
-   "title": "뒤 몸체 네 조각 잇기",
-   "note": "맞닿는 면에 실리콘이나 접착제를 얇게 바르고 나사로 조입니다.\n굳기 전에 평평한 바닥에 눕혀 면을 맞춥니다.",
-   "moves": [
-    {
-     "add": "rear_tr",
-     "on": "rear_tl",
-     "from": "+x"
-    },
-    {
-     "add": "rear_tie_tl",
-     "on": "rear_tl",
-     "from": "-y",
-     "by": "screw",
-     "with": "hex_key",
-     "slide": [
-      "-30 mm",
-      0,
-      0
-     ]
-    },
-    {
-     "add": "rear_bl",
-     "on": "rear_tl",
-     "from": "-z"
-    },
-    {
-     "add": "rear_br",
-     "on": "rear_bl",
-     "from": "-z"
-    },
-    {
-     "add": "rear_tie_bl",
-     "on": "rear_bl",
-     "from": "-y",
-     "by": "screw",
-     "with": "hex_key",
-     "slide": [
-      "-30 mm",
-      0,
-      0
-     ]
-    },
-    {
-     "add": "rear_post_tl",
-     "on": "rear_tl",
-     "from": "-y",
-     "by": "screw",
-     "with": "hex_key",
-     "slide": [
-      0,
-      0,
-      "30 mm"
-     ]
-    },
-    {
-     "add": "rear_post_tr",
-     "on": "rear_tr",
-     "from": "-y",
-     "by": "screw",
-     "with": "hex_key",
-     "slide": [
-      0,
-      0,
-      "30 mm"
-     ]
-    }
+    "rear"
    ]
   },
   {
@@ -204,7 +127,7 @@
    "moves": [
     {
      "add": "collar",
-     "on": "rear_tl",
+     "on": "rear",
      "from": "+y"
     },
     {
@@ -215,149 +138,36 @@
      "with": "hex_key"
     },
     {
-     "add": "foot_rear_bl",
-     "on": "rear_bl",
+     "add": "foot_rl",
+     "on": "rear",
      "from": "-z"
     },
     {
-     "add": "foot_rear_br",
-     "on": "rear_br",
+     "add": "foot_rr",
+     "on": "rear",
      "from": "-z"
     }
    ]
   },
   {
    "title": "활성탄 칸 채우기",
-   "note": "몸체를 뒷면이 바닥으로 가게 눕힙니다.\n네 칸을 놓고 활성탄을 윗면까지 가득 채운 뒤 부직포로 덮습니다.\n활성탄 가루가 날리니 마스크를 쓰고 환기하세요.",
+   "note": "몸체를 뒷면이 바닥으로 가게 눕히고 칸을 넣습니다.\n활성탄을 윗면까지 가득 채운 뒤 부직포로 덮습니다.\n활성탄 가루가 날리니 마스크를 쓰고 환기하세요.",
    "moves": [
     {
-     "add": "tray_tl",
-     "on": "rear_tl",
-     "from": "-y"
-    },
-    {
-     "add": "tray_tr",
-     "on": "rear_tr",
-     "from": "-y"
-    },
-    {
-     "add": "tray_bl",
-     "on": "rear_bl",
-     "from": "-y"
-    },
-    {
-     "add": "tray_br",
-     "on": "rear_br",
+     "add": "tray",
+     "on": "rear",
      "from": "-y"
     }
    ]
   },
   {
    "title": "필터 넣기",
-   "note": "필터 앞뒤 테두리에 폼 테이프를 끊김 없이 두릅니다.\n틈이 있으면 공기가 필터를 거치지 않고 샙니다.\n필터에 적힌 바람 방향이 앞쪽을 향하게 합니다.",
+   "note": "필터 뒤 테두리에는 5 mm 폼, 앞 테두리에는 10 mm 폼을 끊김 없이 두릅니다. 두께 35 mm 필터는 앞뒤 모두 5 mm로 합니다.\n위아래로 남는 틈은 폼 조각으로 채워 필터를 가운데에 둡니다.\n틈이 있으면 공기가 필터를 거치지 않고 샙니다. 바람 방향 표시가 앞쪽을 향하게 합니다.",
    "moves": [
     {
      "add": "filter",
-     "on": "rear_bl",
+     "on": "rear",
      "from": "-y"
-    }
-   ]
-  },
-  {
-   "title": "앞 몸체 네 조각 잇기",
-   "note": "뒤 몸체와 같은 방법으로 잇습니다.",
-   "moves": [
-    {
-     "add": "front_tr",
-     "on": "front_tl",
-     "from": "+x"
-    },
-    {
-     "add": "front_tie_tl",
-     "on": "front_tl",
-     "from": "+y",
-     "by": "screw",
-     "with": "hex_key",
-     "slide": [
-      "-30 mm",
-      0,
-      0
-     ]
-    },
-    {
-     "add": "front_bl",
-     "on": "front_tl",
-     "from": "-z"
-    },
-    {
-     "add": "front_br",
-     "on": "front_bl",
-     "from": "-z"
-    },
-    {
-     "add": "front_tie_bl",
-     "on": "front_bl",
-     "from": "+y",
-     "by": "screw",
-     "with": "hex_key",
-     "slide": [
-      "-30 mm",
-      0,
-      0
-     ]
-    },
-    {
-     "add": "front_post_tl",
-     "on": "front_tl",
-     "from": "+y",
-     "by": "screw",
-     "with": "hex_key",
-     "slide": [
-      0,
-      0,
-      "30 mm"
-     ]
-    },
-    {
-     "add": "front_post_tr",
-     "on": "front_tr",
-     "from": "+y",
-     "by": "screw",
-     "with": "hex_key",
-     "slide": [
-      0,
-      0,
-      "30 mm"
-     ]
-    },
-    {
-     "add": "foot_front_bl",
-     "on": "front_bl",
-     "from": "-z"
-    },
-    {
-     "add": "foot_front_br",
-     "on": "front_br",
-     "from": "-z"
-    }
-   ]
-  },
-  {
-   "title": "팬 달기",
-   "note": "팬은 날개까지 조립된 완제품입니다. 앞면 바깥에서 탭 나사 4개로 조입니다.\n팬 옆면의 바람 방향 화살표가 앞면 그릴 쪽을 향해야 합니다.",
-   "moves": [
-    {
-     "add": "fan",
-     "on": "front_tl",
-     "from": "+y"
-    },
-    {
-     "add": "rotor",
-     "on": "fan",
-     "from": "+y",
-     "past": [
-      "fan"
-     ]
     }
    ]
   },
@@ -367,33 +177,67 @@
    "moves": [
     {
      "add": "board",
-     "on": "front_bl",
+     "on": "front",
      "from": "+y"
     },
     {
      "add": "dust",
-     "on": "front_tr",
+     "on": "front",
      "from": "+y",
      "slide": [
-      "-16 mm",
+      "-14 mm",
       0,
       0
      ]
     },
     {
      "add": "screen",
-     "on": "front_br",
+     "on": "front",
      "from": "+y"
     },
     {
      "add": "button",
-     "on": "front_br",
+     "on": "front",
      "from": "-y"
     },
     {
      "add": "jack",
-     "on": "front_bl",
+     "on": "front",
      "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "팬과 팬 커버 달기",
+   "note": "팬은 날개까지 조립된 완제품입니다. 옆면의 바람 방향 화살표가 앞면을 향해야 합니다.\n주황색 커버를 앞면에 대고, 탭 나사 4개로 커버와 몸체와 팬을 한 번에 조입니다.",
+   "moves": [
+    {
+     "add": "fan",
+     "on": "front",
+     "from": "+y"
+    },
+    {
+     "add": "rotor",
+     "on": "fan",
+     "from": "+y",
+     "past": [
+      "fan"
+     ]
+    },
+    {
+     "add": "cover",
+     "on": "front",
+     "from": "-y"
+    },
+    {
+     "add": "foot_fl",
+     "on": "front",
+     "from": "-z"
+    },
+    {
+     "add": "foot_fr",
+     "on": "front",
+     "from": "-z"
     }
    ]
   },
@@ -414,34 +258,13 @@
    "note": "긴 나사 4개를 번갈아 조금씩 조여 폼이 고르게 눌리게 합니다.\n필터를 바꿀 때는 이 네 나사만 풉니다.",
    "moves": [
     {
-     "add": "front_tl",
-     "on": "rear_tl",
+     "add": "front",
+     "on": "rear",
      "from": "-y"
     },
     {
-     "add": "front_screw_tl",
-     "on": "front_tl",
-     "from": "-y",
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "front_screw_tr",
-     "on": "front_tr",
-     "from": "-y",
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "front_screw_bl",
-     "on": "front_bl",
-     "from": "-y",
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "front_screw_br",
-     "on": "front_br",
+     "add": "lid_screws",
+     "on": "front",
      "from": "-y",
      "by": "screw",
      "with": "hex_key"
