@@ -1,0 +1,33 @@
+partdown 3
+part "팬 받침판" {
+  material "PETG"
+  color "#d9622b"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+
+  param thick = 5 mm in 4..8 mm "두께"
+  param opening = 134 mm in 110..136 mm "공기 구멍"
+
+  // why: the face under this plate seals the filter's top ring through a foam ring, so it stays flat.
+  sketch plan on xy(303 mm) {
+    outline = rect(216 mm, 244 mm, corner: 24 mm)
+    air = circle(d: opening, center: [0, -14 mm])
+    plate = outline - air
+  }
+  plate = extrude(plan, thick)
+  // Screws up into the hood
+  hood_holes = hole(plate.top, at: mirrored([[97 mm, 92 mm]], across: both), d: 3.4 mm)
+  // Lid screws down into the body
+  lid_holes = hole(plate.top, at: mirrored([[78 mm, 111 mm]], across: both), d: 3.4 mm)
+  // Pegs locate the fan by its own holes
+  sketch peg_plan on plate.top { pegs = repeat(circle(d: 3.9 mm), at: grid(center: [0, -14 mm], count: [2, 2], step: [124.5 mm, 124.5 mm])) }
+  pegs = extrude(peg_plan, 7 mm)
+  // Posts for the control board
+  sketch post_plan on plate.top { posts = repeat(circle(d: 6.5 mm), at: grid(center: [20 mm, 88 mm], count: [2, 2], step: [64 mm, 44 mm])) }
+  posts = extrude(post_plan, 5 mm)
+  post_holes = hole(posts.end.near([52 mm, 110 mm, 313 mm]), at: grid(center: [20 mm, 88 mm], count: [2, 2], step: [64 mm, 44 mm]), d: 2.1 mm, depth: 7 mm)
+
+  frame plate_heads = axis(hood_holes, at: plate.bottom)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 303 mm], z: [0, 0, -1])
+}

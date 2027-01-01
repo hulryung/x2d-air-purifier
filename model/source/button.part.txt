@@ -1,0 +1,17 @@
+partdown 3
+part "LED 링 버튼" {
+  bought
+  material "304 stainless"
+  color "#c9ccd0"
+  designation "12 mm momentary push button, 3-6 V LED ring"
+
+  sketch head_plan on xz(122 mm) { head = circle(d: 14 mm, center: [34 mm, 325 mm]) }
+  head = extrude(head_plan, 2 mm)
+  sketch lit_plan on head.front { lit = circle(d: 10 mm, center: [34 mm, 325 mm]) }
+  lit = extrude(lit_plan, 0.6 mm)
+  sketch stem_plan on head.back { stem = circle(d: 11.8 mm, center: [-34 mm, 325 mm]) }
+  stem = extrude(stem_plan, 20 mm)
+  color lit.front "#63d6a0"
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

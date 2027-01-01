@@ -1,0 +1,17 @@
+partdown 3
+part "M3 나사" {
+  bought
+  material "304 stainless"
+  color "#b9bcc0"
+  param length = 20 mm in 6..40 mm "길이"
+  designation "ISO 4762 M3 x {length:mm}"
+
+  sketch head_plan on xy { head = circle(d: 5.5 mm) }
+  head = extrude(head_plan, 3 mm)
+  sketch socket_plan on head.top { socket = ngon(6, across: 2.5 mm) }
+  socket = cut(socket_plan, depth: 1.5 mm)
+  sketch shank_plan on head.bottom { shank = circle(d: 3 mm) }
+  shank = extrude(shank_plan, length)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

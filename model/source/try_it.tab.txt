@@ -1,0 +1,38 @@
+{"title": "Try it", "about": "출력이 시작되면 켜지고, 끝나면 5분 뒤 꺼지는 모습", "show": "world", "format": "4.163", "physics": 8, "result": "simulated",
+ "place": "workbench",
+ "air": {},
+ "joints": {"spin": {"sound": "motor"}},
+ "props": {
+  "printer": {"at": ["-420 mm", "150 mm", "-5 mm"], "material": "aluminum", "fixed": true, "shapes": [
+    {"box": ["392 mm", "406 mm", "60 mm"], "round": "14 mm", "at": [0, 0, "30 mm"], "color": "#4a4d52", "finish": "matte"},
+    {"box": ["392 mm", "406 mm", "70 mm"], "round": "14 mm", "at": [0, 0, "443 mm"], "color": "#4a4d52", "finish": "matte"},
+    {"box": ["30 mm", "406 mm", "360 mm"], "at": ["-181 mm", 0, "235 mm"], "color": "#5b5e64", "finish": "matte"},
+    {"box": ["30 mm", "406 mm", "360 mm"], "at": ["181 mm", 0, "235 mm"], "color": "#5b5e64", "finish": "matte"},
+    {"box": ["340 mm", "16 mm", "360 mm"], "at": [0, "195 mm", "235 mm"], "color": "#33363a", "finish": "matte"},
+    {"box": ["260 mm", "260 mm", "8 mm"], "at": [0, 0, "150 mm"], "color": "#c9a86a", "finish": "metal"},
+    {"box": ["330 mm", "3 mm", "350 mm"], "at": [0, "-200 mm", "235 mm"], "color": "#cfe3ea", "finish": "glass"}]},
+  "nozzle": {"on": "printer", "at": ["-40 mm", 0, "212 mm"], "shapes": [{"box": ["50 mm", "45 mm", "60 mm"], "round": "6 mm", "at": [0, 0, "38 mm"], "color": "#e3e3e0", "ghost": true}, {"cylinder": ["8 mm", "12 mm"], "at": [0, 0, "3 mm"], "color": "#c08a3e", "finish": "metal", "ghost": true}]},
+  "print": {"on": "printer", "at": [0, 0, "154 mm"], "scale": [1, 1, 0.05], "shapes": [{"lathe": [["34 mm", 0], ["42 mm", "20 mm"], ["30 mm", "52 mm"]], "color": "#d9622b", "material": "PLA", "ghost": true}]},
+  "duct": {"material": "rubber", "fixed": true, "shapes": [{"tube": [["-420 mm", "395 mm", "330 mm"], ["-420 mm", "470 mm", "300 mm"], ["-270 mm", "480 mm", "170 mm"], ["-60 mm", "420 mm", "90 mm"], [0, "300 mm", "80 mm"], [0, "150 mm", "80 mm"]], "d": "80 mm", "color": "#d5d7d8", "finish": "matte", "ghost": true}]},
+  "clean": {"at": [0, "-14 mm", "346 mm"], "opacity": 0, "shapes": [{"tube": [[0, 0, 0], [0, 0, "70 mm"], [0, 0, "170 mm"]], "d": ["110 mm", "125 mm", "150 mm"], "flow": "500 mm/s", "color": ["#bfe8f2", "#dff4f8", "#ffffff"]}]}
+ },
+ "electronics": {
+  "loop": {"active": "job", "began": "max(began, active)", "ended": "began * (1 - active) * (since(active) < 5 s)", "level": "if(active, 0.7, if(ended, 1, 0))", "percent": "level * 100"},
+  "outputs": [
+   {"motor": "spin", "speed": "level * 1700 rpm", "most": "0.05 N·m"},
+   {"change": "button", "when": "active", "glow": 1, "color": "#63d6a0"},
+   {"change": "button", "when": "ended", "glow": "0.5 + 0.5 * sin(time * 360 deg / 1.2 s)", "color": "#63d6a0"},
+   {"change": "clean", "when": "level > 0", "opacity": "0.3 * level"},
+   {"change": "clean", "when": "level <= 0", "opacity": 0}]},
+ "camera": {"from": ["22 deg", "12 deg"], "at": ["-190 mm", "60 mm", "215 mm"], "span": "1080 mm"},
+ "scenes": [
+  {"title": "출력과 함께", "duration": "16 s", "expect": ["design stays upright"], "inputs": ["lower.inlet_z = 80 mm"],
+   "steps": [
+    {"t": "0.8 s", "for": "0.1 s", "set": "job", "to": 1, "button": "출력 시작", "hand": false},
+    {"t": "1 s", "for": "5.5 s", "change": "print", "scale": [1, 1, 1]},
+    {"t": "1 s", "for": "1.3 s", "change": "nozzle", "shift": ["80 mm", 0, "10 mm"]},
+    {"t": "2.4 s", "for": "1.3 s", "change": "nozzle", "shift": ["5 mm", 0, "24 mm"]},
+    {"t": "3.8 s", "for": "1.3 s", "change": "nozzle", "shift": ["75 mm", 0, "38 mm"]},
+    {"t": "5.2 s", "for": "1.3 s", "change": "nozzle", "shift": ["40 mm", 0, "52 mm"]},
+    {"t": "7 s", "for": "0.1 s", "set": "job", "to": 0, "hand": false}],
+   "readouts": [{"name": "팬", "signal": "percent", "unit": "%"}]}]}

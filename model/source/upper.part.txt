@@ -1,0 +1,42 @@
+partdown 3
+part "위 몸체" {
+  material "PETG"
+  color "#e9e5dc"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param wall = 2.4 mm in 2..4 mm "벽 두께"
+  param top_z = 303 mm in 300..306 mm "위쪽 끝 높이"
+
+  sketch plan on xy(200 mm) { outline = rect(216 mm, 244 mm, corner: 24 mm) }
+  // Outer body
+  body = extrude(plan, top_z - 200 mm)
+  // Open tube around the filter
+  hollow = shell(open: body.top + body.bottom, wall: wall)
+  // Front flutes run on from the lower body
+  sketch flute_plan on xy { flutes = repeat(rect(3 mm, 1.6 mm), at: row(from: [-81 mm, -122 mm], to: [81 mm, -122 mm], count: 19)) }
+  flutes = cut(flute_plan)
+  // Tabs for the seam screws
+  sketch tab_plan on xy(200 mm) {
+    tab = repeat(rect(15.5 mm, 12 mm), at: mirrored([[98.75 mm, 92 mm]], across: both))
+  }
+  tabs = extrude(tab_plan, 6 mm)
+  tab_holes = hole(xy(206 mm), at: mirrored([[97 mm, 92 mm]], across: both), d: 3.4 mm)
+  // Columns take the lid screws
+  sketch column_plan on xy(200 mm) {
+    column = repeat(rect(12 mm, 15.5 mm), at: mirrored([[78 mm, 112.75 mm]], across: both))
+  }
+  columns = extrude(column_plan, top_z - 200 mm)
+  // M3 heat-set inserts
+  inserts = hole(columns.end.near([78 mm, 112 mm, 303 mm]), at: mirrored([[78 mm, 111 mm]], across: both), d: 4 mm, depth: 8 mm)
+  // Ribs keep the filter upright
+  sketch side_rib_plan on xz(14 mm) { r = polygon([[106 mm, 250 mm], [101.5 mm, 254.5 mm], [101.5 mm, 302 mm], [106 mm, 302 mm]]) }
+  rib_right = extrude(side_rib_plan, 4 mm, both: true)
+  rib_left = mirror(rib_right, across: yz)
+  sketch front_rib_plan on yz { r = polygon([[-120 mm, 250 mm], [-115.5 mm, 254.5 mm], [-115.5 mm, 302 mm], [-120 mm, 302 mm]]) }
+  rib_front = extrude(front_rib_plan, 4 mm, both: true)
+
+  frame seam_heads = axis(tab_holes, at: tabs.end)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 200 mm], z: [0, 0, -1])
+}

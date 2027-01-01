@@ -1,0 +1,10 @@
+partdown 3
+part "고무발" {
+  bought
+  material "Rubber" (density: 1200 kg/m3)
+  color "#6b6b6b"
+  designation "20 x 5 mm self-adhesive rubber foot"
+  sketch plan on xy { disc = circle(d: 20 mm) }
+  pad = extrude(plan, 5 mm, down: true)
+  frame top_face = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
