@@ -5,10 +5,10 @@ part "미세먼지 센서" {
   color "#8f9aa3"
   designation "Plantower PMS5003 with cable"
 
-  sketch plan on yz(76.4 mm) { body = rect(21 mm, 50 mm, center: [-72.5 mm, 54 mm], corner: 1 mm) }
+  sketch plan on yz(74.4 mm) { body = rect(21 mm, 50 mm, center: [-62.5 mm, 54 mm], corner: 1 mm) }
   body = extrude(plan, 38 mm)
   // Air openings face the side wall
-  sketch port_plan on body.end { ports = repeat(circle(d: 9 mm), at: [[-72.5 mm, 42 mm], [-72.5 mm, 66 mm]]) }
+  sketch port_plan on body.end { ports = repeat(circle(d: 9 mm), at: [[-62.5 mm, 42 mm], [-62.5 mm, 66 mm]]) }
   ports = cut(port_plan, depth: 3 mm)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])

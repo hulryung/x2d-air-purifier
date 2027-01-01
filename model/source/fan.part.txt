@@ -5,15 +5,15 @@ part "140 mm PWM 팬" {
   color "#4b4f55"
   designation "ARCTIC P14 PWM, 12 V 4-pin"
 
-  sketch frame_plan on xz(83 mm) {
-    o = rect(140 mm, 140 mm, center: [0, 143.5 mm], corner: 7 mm)
-    i = circle(d: 134 mm, center: [0, 143.5 mm])
-    holes = repeat(circle(d: 4.5 mm), at: grid(center: [0, 143.5 mm], count: [2, 2], step: [124.5 mm, 124.5 mm]))
+  sketch frame_plan on xz(73 mm) {
+    o = rect(140 mm, 140 mm, center: [0, 142 mm], corner: 7 mm)
+    i = circle(d: 134 mm, center: [0, 142 mm])
+    holes = repeat(circle(d: 4.5 mm), at: grid(center: [0, 142 mm], count: [2, 2], step: [124.5 mm, 124.5 mm]))
     frame = o - i - holes
   }
   housing = extrude(frame_plan, 27 mm, down: true)
-  sketch strut_plan on xz(83 mm) { s = move(spin(rect(70 mm, 4 mm, center: [34 mm, 0]), count: 4, step: 90 deg), by: [0, 143.5 mm]) }
+  sketch strut_plan on xz(73 mm) { s = move(spin(rect(70 mm, 4 mm, center: [34 mm, 0]), count: 4, step: 90 deg), by: [0, 142 mm]) }
   struts = extrude(strut_plan, 3 mm, down: true)
-  frame axle = place(origin: [0, -79 mm, 143.5 mm], z: [0, -1, 0])
+  frame axle = place(origin: [0, -69 mm, 142 mm], z: [0, -1, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

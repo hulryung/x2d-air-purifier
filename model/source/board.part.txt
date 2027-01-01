@@ -5,19 +5,19 @@ part "제어 보드" {
   color "#2f7d5b"
   designation "60 x 40 mm perfboard, ESP32-C3 SuperMini, 5 V buck, SGP40"
 
-  sketch pcb_plan on xz(78 mm) {
+  sketch pcb_plan on xz(68 mm) {
     o = rect(60 mm, 40 mm, center: [-72 mm, 49.5 mm], corner: 2 mm)
     holes = repeat(circle(d: 2.4 mm), at: grid(center: [-72 mm, 49.5 mm], count: [2, 2], step: [54 mm, 34 mm]))
     pcb = o - holes
   }
   pcb = extrude(pcb_plan, 1.6 mm, down: true)
-  sketch esp_plan on xz(76.4 mm) { esp = rect(22.5 mm, 18 mm, center: [-84 mm, 54 mm]) }
+  sketch esp_plan on xz(66.4 mm) { esp = rect(22.5 mm, 18 mm, center: [-84 mm, 54 mm]) }
   esp = extrude(esp_plan, 4 mm, down: true)
-  sketch buck_plan on xz(76.4 mm) { buck = rect(22 mm, 17 mm, center: [-59 mm, 57 mm]) }
+  sketch buck_plan on xz(66.4 mm) { buck = rect(22 mm, 17 mm, center: [-59 mm, 57 mm]) }
   buck = extrude(buck_plan, 5 mm, down: true)
-  sketch header_plan on xz(76.4 mm) { header = rect(10 mm, 6 mm, center: [-57 mm, 41 mm]) }
+  sketch header_plan on xz(66.4 mm) { header = rect(10 mm, 6 mm, center: [-57 mm, 41 mm]) }
   header = extrude(header_plan, 11 mm, down: true)
-  sketch voc_plan on xz(76.4 mm) { voc = rect(15 mm, 11 mm, center: [-80 mm, 38 mm]) }
+  sketch voc_plan on xz(66.4 mm) { voc = rect(15 mm, 11 mm, center: [-80 mm, 38 mm]) }
   voc = extrude(voc_plan, 3 mm, down: true)
   color voc.back "#7a4fa3"
   color esp.back "#3b5f8f"

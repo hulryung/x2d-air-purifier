@@ -5,18 +5,18 @@ part "팬 커버" {
   made by print(walls: 3, infill: 25)
   or made by print(process: "SLS"), material "PA12"
 
-  sketch plan on xz(86 mm) { plate = rect(146 mm, 146 mm, center: [0, 143.5 mm], corner: 18 mm) }
+  sketch plan on xz(76 mm) { plate = rect(146 mm, 146 mm, center: [0, 142 mm], corner: 18 mm) }
   // One plate in a second colour
   plate = extrude(plan, 4 mm)
   bevel = chamfer(edges(plate.front, plate.sides), 1.5 mm)
   // why: gaps stay under 6 mm so a finger should not reach the fan.
-  sketch slot_plan on xz(90 mm) {
-    bars = repeat(rect(140 mm, 3 mm), at: [[0, 111.5 mm], [0, 175.5 mm]])
-    slots = rect(5.2 mm, 60.7 mm, center: [-56 mm, 143.5 mm]) + rect(5.2 mm, 84.7 mm, center: [-48 mm, 143.5 mm]) + rect(5.2 mm, 100.8 mm, center: [-40 mm, 143.5 mm]) + rect(5.2 mm, 112.4 mm, center: [-32 mm, 143.5 mm]) + rect(5.2 mm, 120.8 mm, center: [-24 mm, 143.5 mm]) + rect(5.2 mm, 126.6 mm, center: [-16 mm, 143.5 mm]) + rect(5.2 mm, 130.3 mm, center: [-8 mm, 143.5 mm]) + rect(5.2 mm, 131.9 mm, center: [0 mm, 143.5 mm]) + rect(5.2 mm, 130.3 mm, center: [8 mm, 143.5 mm]) + rect(5.2 mm, 126.6 mm, center: [16 mm, 143.5 mm]) + rect(5.2 mm, 120.8 mm, center: [24 mm, 143.5 mm]) + rect(5.2 mm, 112.4 mm, center: [32 mm, 143.5 mm]) + rect(5.2 mm, 100.8 mm, center: [40 mm, 143.5 mm]) + rect(5.2 mm, 84.7 mm, center: [48 mm, 143.5 mm]) + rect(5.2 mm, 60.7 mm, center: [56 mm, 143.5 mm]) - bars
+  sketch slot_plan on xz(80 mm) {
+    bars = repeat(rect(140 mm, 3 mm), at: [[0, 110 mm], [0, 174 mm]])
+    slots = rect(5.2 mm, 60.7 mm, center: [-56 mm, 142 mm]) + rect(5.2 mm, 84.7 mm, center: [-48 mm, 142 mm]) + rect(5.2 mm, 100.8 mm, center: [-40 mm, 142 mm]) + rect(5.2 mm, 112.4 mm, center: [-32 mm, 142 mm]) + rect(5.2 mm, 120.8 mm, center: [-24 mm, 142 mm]) + rect(5.2 mm, 126.6 mm, center: [-16 mm, 142 mm]) + rect(5.2 mm, 130.3 mm, center: [-8 mm, 142 mm]) + rect(5.2 mm, 131.9 mm, center: [0 mm, 142 mm]) + rect(5.2 mm, 130.3 mm, center: [8 mm, 142 mm]) + rect(5.2 mm, 126.6 mm, center: [16 mm, 142 mm]) + rect(5.2 mm, 120.8 mm, center: [24 mm, 142 mm]) + rect(5.2 mm, 112.4 mm, center: [32 mm, 142 mm]) + rect(5.2 mm, 100.8 mm, center: [40 mm, 142 mm]) + rect(5.2 mm, 84.7 mm, center: [48 mm, 142 mm]) + rect(5.2 mm, 60.7 mm, center: [56 mm, 142 mm]) - bars
   }
   slots = cut(slot_plan)
-  fan_holes = hole(xz(90 mm), at: grid(center: [0, 143.5 mm], count: [2, 2], step: [124.5 mm, 124.5 mm]), d: 5.4 mm, counterbore_d: 10 mm, counterbore_depth: 2 mm)
+  fan_holes = hole(xz(80 mm), at: grid(center: [0, 142 mm], count: [2, 2], step: [124.5 mm, 124.5 mm]), d: 5.4 mm, counterbore_d: 10 mm, counterbore_depth: 2 mm)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame print_bed = place(origin: [0, -90 mm, 143.5 mm], z: [0, -1, 0])
+  frame print_bed = place(origin: [0, -80 mm, 142 mm], z: [0, -1, 0])
 }

@@ -12,6 +12,7 @@
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
 #include <WiFiManager.h>
+#include <esp_task_wdt.h>
 #include "air.h"
 #include "config.h"
 #include "logic.h"
@@ -124,7 +125,8 @@ static void drawScreen(uint32_t now) {
   if (voc >= 0) drawBars(74, 38, gradeVoc(voc));
   oled.setFont(u8g2_font_helvR08_tr);
   const uint32_t left = (purifier.purgeLeft(now) + 999) / 1000;
-  if (stalled) strcpy(s, "CHECK FAN");
+  if (purifier.mode() == Mode::Overheat) strcpy(s, "TOO HOT - UNPLUG");
+  else if (stalled) strcpy(s, "CHECK FAN");
   else if (purifier.mode() == Mode::Run) snprintf(s, sizeof s, "PRINTING  %u%%", fanPct);
   else if (purifier.mode() == Mode::Purge) snprintf(s, sizeof s, "CLEARING  %lu:%02lu", (unsigned long)(left / 60), (unsigned long)(left % 60));
   else if (purifier.mode() == Mode::Manual) strcpy(s, "MANUAL");
@@ -201,7 +203,7 @@ static void setupWifi(bool force) {
   WiFiManager wm;
   WiFiManagerParameter ip("ip", "X2D IP 주소", printerIp.c_str(), 40);
   WiFiManagerParameter serial("serial", "X2D 시리얼 번호", printerSerial.c_str(), 32);
-  WiFiManagerParameter code("code", "X2D 액세스 코드", accessCode.c_str(), 16);
+  WiFiManagerParameter code("code", "X2D 액세스 코드 (비우면 저장된 값 유지)", "", 16);  // 누구나 접속하는 설정 화면이라 저장된 값을 보이지 않습니다
   wm.addParameter(&ip);
   wm.addParameter(&serial);
   wm.addParameter(&code);
@@ -213,7 +215,7 @@ static void setupWifi(bool force) {
     s.toUpperCase();  // 토픽은 대소문자를 구분합니다
     prefs.putString("ip", ip.getValue());
     prefs.putString("serial", s);
-    prefs.putString("code", code.getValue());
+    if (*code.getValue()) prefs.putString("code", code.getValue());
   });
   // 집 Wi-Fi가 잠시 꺼져 있어도 3분 뒤에는 온도 감지만으로 동작을 시작합니다.
   wm.setConfigPortalTimeout(force ? 600 : 180);
@@ -228,7 +230,7 @@ static void setupWifi(bool force) {
 
 // ---------- 상태 페이지: http://x2d-purifier.local ----------
 static void showStatus() {
-  static const char* names[] = {"대기", "출력 중 정화", "출력 후 정화", "수동"};
+  static const char* names[] = {"대기", "출력 중 정화", "출력 후 정화", "수동", "과열로 멈춤. 프린터를 확인하고 전원을 뺐다 꽂으세요"};
   xSemaphoreTake(lock, portMAX_DELAY);
   const Report r = shared;
   xSemaphoreGive(lock);
@@ -274,26 +276,35 @@ void setup() {
   // 액세스 코드가 없으면 무선 업데이트를 열지 않습니다.
   if (!accessCode.isEmpty()) {
     ArduinoOTA.setPassword(accessCode.c_str());
+    ArduinoOTA.onProgress([](unsigned, unsigned) { esp_task_wdt_reset(); });
     ArduinoOTA.begin();
   }
   web.on("/", showStatus);
   web.begin();
   xTaskCreate(printerTask, "printer", 12288, nullptr, 1, nullptr);
+
+  // 여기부터 loop가 30초 넘게 멈추면 보드를 다시 켭니다. 켜진 뒤에는 프린터 상태를 새로 받습니다.
+  const esp_task_wdt_config_t wdt = {.timeout_ms = WATCHDOG_MS, .idle_core_mask = 0, .trigger_panic = true};
+  if (esp_task_wdt_reconfigure(&wdt) != ESP_OK) esp_task_wdt_init(&wdt);
+  esp_task_wdt_add(nullptr);
 }
 
+static bool resetFilter = false;
 static bool buttonPressed(uint32_t now) {
   static bool down = false;
   static uint32_t changed = 0;
   const bool d = digitalRead(PIN_BUTTON) == LOW;
   if (d == down || now - changed < 40) return false;
+  const uint32_t held = now - changed;
   down = d;
   changed = now;
-  return !d;  // 뗄 때 한 번
+  if (!d && held >= RESET_HOLD_MS) { resetFilter = true; return false; }  // 길게: 필터 시간 초기화
+  return !d;  // 짧게: 뗄 때 한 번
 }
 
 static void showLed(uint32_t now) {
   uint8_t v;
-  if (stalled) v = (now / 150) % 2 ? 255 : 0;                                   // 빠르게 깜빡임: 팬 고장
+  if (stalled || purifier.mode() == Mode::Overheat) v = (now / 150) % 2 ? 255 : 0;  // 빠르게 깜빡임: 팬 고장이나 과열
   else if (purifier.mode() == Mode::Purge) v = 30 + 225 * (0.5f + 0.5f * sinf(now / 500.0f));  // 숨쉬기: 마지막 5분
   else if (purifier.mode() != Mode::Off) v = 255;                               // 켜짐: 정화 중
   else if (purifier.linked()) v = 12;                                           // 은은하게: 대기
@@ -303,6 +314,7 @@ static void showLed(uint32_t now) {
 
 void loop() {
   const uint32_t now = millis();
+  esp_task_wdt_reset();
   ArduinoOTA.handle();
   web.handleClient();
 
@@ -311,7 +323,8 @@ void loop() {
     const uint32_t dt = now - second;
     second = now;
     const float t = readProbe();
-    probeC = (t <= -100 || t > 120 || t == 85.0f) ? NAN : t;  // -127: 없음, 85: 전원 직후 값
+    // -127: 없음. 85는 센서가 막 켜졌을 때의 값이라, 직전에도 뜨거웠을 때만 믿습니다.
+    probeC = (t <= -100 || (t == 85.0f && !(probeC > 70))) ? NAN : t;
     startProbe();
 
     noInterrupts();
@@ -328,6 +341,7 @@ void loop() {
 
     static uint32_t unsaved = 0;
     if (fanPct) { filterSec++; unsaved++; }
+    if (resetFilter) { resetFilter = false; filterSec = 0; prefs.putUInt("filter", 0); unsaved = 0; }
     if (unsaved >= 1800 || (!fanPct && unsaved)) { prefs.putUInt("filter", filterSec); unsaved = 0; }
   }
 
@@ -340,7 +354,8 @@ void loop() {
   xSemaphoreGive(lock);
   in.probe = probeC;
   in.press = buttonPressed(now);
-  fanPct = purifier.update(now, in);
+  // 프린터 소식은 다른 태스크가 적으므로, now 뒤에 도착한 시각이 섞이지 않게 시계를 다시 읽습니다.
+  fanPct = purifier.update(millis(), in);
   setFan(fanPct);
   readDust(now, fanPct > 0);
   showLed(now);

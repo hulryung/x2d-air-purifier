@@ -5,15 +5,15 @@ part "활성탄 칸" {
   made by print(walls: 2, infill: 20)
   or made by print(process: "SLS"), material "PA12"
 
-  sketch plan on xz(-13 mm) { o = rect(225 mm, 211 mm, center: [0, 121 mm], corner: 1 mm) }
+  sketch plan on xz(-13 mm) { o = rect(225 mm, 211 mm, center: [0, 117 mm], corner: 1 mm) }
   tray = extrude(plan, 12 mm)
   // Nine cells, so the pellets settle less when it stands up
-  sketch cell_plan on xz(-1 mm) { cells = repeat(rect(72.3 mm, 67.6 mm), at: grid(center: [0, 121 mm], count: [3, 3], step: [74.3 mm, 69.6 mm])) }
+  sketch cell_plan on xz(-1 mm) { cells = repeat(rect(72.3 mm, 67.6 mm), at: grid(center: [0, 117 mm], count: [3, 3], step: [74.3 mm, 69.6 mm])) }
   cells = cut(cell_plan, depth: 10.4 mm)
   // why: 2.2 mm slits hold 4 mm pellets.
-  sketch slit_plan on tray.back { slits = repeat(slot(from: [0, -13 mm], to: [0, 13 mm], width: 2.2 mm), at: grid(center: [0, 121 mm], count: [47, 6], step: [4.6 mm, 34.8 mm])) }
+  sketch slit_plan on tray.back { slits = repeat(slot(from: [0, -13 mm], to: [0, 13 mm], width: 2.2 mm), at: grid(center: [0, 117 mm], count: [47, 6], step: [4.6 mm, 34.8 mm])) }
   slits = cut(slit_plan, depth: 2 mm)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame print_bed = place(origin: [0, 13 mm, 121 mm], z: [0, 1, 0])
+  frame print_bed = place(origin: [0, 13 mm, 117 mm], z: [0, 1, 0])
 }

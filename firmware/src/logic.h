@@ -6,7 +6,7 @@
 #include "config.h"
 
 enum class Job : uint8_t { Unknown, Idle, Active };
-enum class Mode : uint8_t { Off, Run, Purge, Manual };
+enum class Mode : uint8_t { Off, Run, Purge, Manual, Overheat };
 
 inline Job jobFrom(const char* s) {
   if (!s || !*s) return Job::Unknown;
@@ -62,6 +62,12 @@ class Purifier {
 
   // 팬 속도(%)를 돌려줍니다.
   uint8_t update(uint32_t now, const Inputs& in) {
+    // 배기구가 비정상으로 뜨거우면 바로 끄고, 전원을 뺐다 꽂을 때까지 다시 켜지 않습니다.
+    if (isnan(in.probe) || in.probe < OVERHEAT_C) tooHot_ = false;
+    else if (!tooHot_) { tooHot_ = true; hotAt_ = now; }
+    else if (now - hotAt_ >= OVERHEAT_MS) mode_ = Mode::Overheat;
+    if (mode_ == Mode::Overheat) return 0;
+
     linked_ = in.heard && in.job != Job::Unknown && now - in.heardAt < STALE_MS;
     const bool wasWarm = temp_.active();
     temp_.update(now, in.probe);
@@ -86,6 +92,7 @@ class Purifier {
     }
     if (!working) hot_ = false;
 
+    if (mode_ != Mode::Off && in.probe >= WARM_C) return FAN_HOT;  // NAN이면 거짓
     switch (mode_) {
       case Mode::Run: return hot_ ? FAN_HOT : FAN_COOL;
       case Mode::Purge:
@@ -106,5 +113,6 @@ class Purifier {
   TempDetector temp_;
   Mode mode_ = Mode::Off;
   uint32_t since_ = 0;
-  bool linked_ = false, hot_ = false, muted_ = false, cooled_ = false;
+  bool linked_ = false, hot_ = false, muted_ = false, cooled_ = false, tooHot_ = false;
+  uint32_t hotAt_ = 0;
 };

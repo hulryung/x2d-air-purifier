@@ -74,6 +74,21 @@ int main() {
   { // 연결되어 있으면 온도가 높아도 프린터 말을 따름 (히터로 건조 중 등)
     Rig r; r.in.probe = 22; r.say("IDLE"); r.run(M); r.heat(45, 15 * M); CHECK(r.fan == 0);
   }
+  { // 과열: 한 번 튄 값은 무시, 이어지면 끄고 식어도 다시 켜지 않음
+    Rig r; r.in.probe = 40; r.say("RUNNING"); r.run(M); CHECK(r.fan == FAN_COOL);
+    r.in.probe = 90; r.run(S); r.in.probe = 40; r.run(5 * S); CHECK(r.fan == FAN_COOL);
+    r.in.probe = 90; r.run(10 * S); CHECK(r.fan == 0 && r.p.mode() == Mode::Overheat);
+    r.in.probe = 30; r.run(10 * M); CHECK(r.fan == 0); r.press(); CHECK(r.fan == 0);
+    r.in.probe = NAN; r.run(M); CHECK(r.fan == 0);
+  }
+  { // X2D가 챔버를 65도로 데워도 과열로 보지 않고, 뜨거운 동안은 약하게 돎
+    Rig r; r.in.probe = 25; r.say("RUNNING", 60); r.run(M); r.heat(65, 20 * M); CHECK(r.p.mode() == Mode::Run && r.fan == FAN_HOT);
+    r.say("FINISH", 0); r.run(M); CHECK(r.p.mode() == Mode::Purge && r.fan == FAN_HOT);
+    r.in.probe = 40; r.run(S); CHECK(r.fan == FAN_PURGE);
+  }
+  { // 끈 상태는 뜨거워도 켜지지 않음
+    Rig r; r.in.probe = 60; r.say("IDLE"); r.run(M); CHECK(r.fan == 0);
+  }
   { // 실제 X2D가 보낸 전체 상태
     std::ifstream f("test/data/x2d_sample.json"); std::stringstream ss; ss << f.rdbuf(); std::string all = ss.str();
     JsonDocument d; CHECK(!deserializeJson(d, all)); std::string msg; serializeJson(d["pushall"], msg);

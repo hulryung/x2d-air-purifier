@@ -1,0 +1,23 @@
+partdown 3
+part "팬 안쪽 철망" {
+  bought
+  material "304 stainless"
+  color "#c9ccd0"
+  designation "140 mm fan wire guard"
+
+  // why: with the front off, the back of the fan would be open to fingers.
+  sketch wire_plan on xz(46 mm) {
+    r1 = circle(d: 136 mm, center: [0, 142 mm]) - circle(d: 133 mm, center: [0, 142 mm])
+    r2 = circle(d: 117 mm, center: [0, 142 mm]) - circle(d: 114 mm, center: [0, 142 mm])
+    r3 = circle(d: 98 mm, center: [0, 142 mm]) - circle(d: 95 mm, center: [0, 142 mm])
+    r4 = circle(d: 79 mm, center: [0, 142 mm]) - circle(d: 76 mm, center: [0, 142 mm])
+    r5 = circle(d: 60 mm, center: [0, 142 mm]) - circle(d: 57 mm, center: [0, 142 mm])
+    r6 = circle(d: 41 mm, center: [0, 142 mm]) - circle(d: 38 mm, center: [0, 142 mm])
+    bars = repeat(rect(172 mm, 3 mm, turn: 45 deg), at: [[0, 142 mm]]) + repeat(rect(172 mm, 3 mm, turn: -45 deg), at: [[0, 142 mm]])
+    eyes = repeat(circle(d: 9 mm), at: grid(center: [0, 142 mm], count: [2, 2], step: [124.5 mm, 124.5 mm]))
+    holes = repeat(circle(d: 4.5 mm), at: grid(center: [0, 142 mm], count: [2, 2], step: [124.5 mm, 124.5 mm]))
+    wires = r1 + r2 + r3 + r4 + r5 + r6 + bars + eyes - holes
+  }
+  wires = extrude(wire_plan, 3 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

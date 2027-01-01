@@ -99,8 +99,8 @@
   {
    "path": [
     "bore * 0.42 * (2 * u - 1)",
-    "121 mm - 78 mm * t",
-    "121 mm + bore * 0.4 * sin(u * 1300 deg)"
+    "109 mm - 78 mm * t",
+    "117 mm + bore * 0.4 * sin(u * 1300 deg)"
    ],
    "speed": "wind",
    "lines": 14,
@@ -109,8 +109,8 @@
   {
    "path": [
     "-40 mm + 40 mm * sin(u * 1700 deg)",
-    "42 mm - 82 mm * t",
-    "121 mm + (2 * u - 1) * (35 mm + 55 mm * t)"
+    "31 mm - 67 mm * t",
+    "117 mm + (2 * u - 1) * (35 mm + 55 mm * t)"
    ],
    "speed": "wind * 0.3",
    "lines": 16,
@@ -119,8 +119,8 @@
   {
    "path": [
     "45 mm * (2 * u - 1)",
-    "-40 mm - 190 mm * t",
-    "143.5 mm + 45 mm * sin(u * 900 deg)"
+    "-36 mm - 184 mm * t",
+    "142 mm + 45 mm * sin(u * 900 deg)"
    ],
    "speed": "wind * 0.5",
    "lines": 14,

@@ -21,6 +21,15 @@ constexpr uint8_t FAN_HOT = 35;     // % ABS, ASA, PC, PA 출력 중 (챔버 열
 constexpr uint8_t FAN_PURGE = 100;  // % 마지막 5분과 수동
 constexpr float HOT_BED_C = 80;     // 베드 목표가 이 온도 이상이면 ABS 계열로 봅니다
 
+// ---- 과열 보호 (배기구 온도 센서가 있을 때) ----
+constexpr float WARM_C = 50;        // 이 온도 이상이면 팬을 약하게 돌려 뜨거운 공기를 덜 빨아들입니다
+constexpr float OVERHEAT_C = 80;    // X2D 챔버 최고 설정(65도)보다 훨씬 높으면 이상으로 보고 팬을 끕니다
+constexpr uint32_t OVERHEAT_MS = 3000;                 // 잘못 읽은 값 하나로 멈추지 않도록
+
+// ---- 보드가 멈췄을 때 ----
+constexpr uint32_t WATCHDOG_MS = 30UL * 1000;          // 이만큼 응답이 없으면 스스로 다시 켜집니다
+constexpr uint32_t RESET_HOLD_MS = 5000;               // 버튼을 이만큼 누르면 필터 사용 시간을 0으로
+
 // ---- 프린터와 연결이 끊겼을 때 ----
 constexpr uint32_t STALE_MS = 2UL * 60 * 1000;         // 이만큼 소식이 없으면 온도 감지로 넘어갑니다
 constexpr uint32_t BLIND_MS = 60UL * 60 * 1000;        // 센서도 없을 때 계속 도는 한도

@@ -5,13 +5,13 @@ part "12 V 전원 잭" {
   color "#4b4f55"
   designation "DC-025M 5.5 x 2.1 mm panel jack"
 
-  sketch head_plan on yz(-120 mm) {
-    head = circle(d: 11 mm, center: [-67 mm, 95 mm])
-    bore = circle(d: 5.6 mm, center: [-67 mm, 95 mm])
+  sketch head_plan on yz(-118 mm) {
+    head = circle(d: 11 mm, center: [-59 mm, 95 mm])
+    bore = circle(d: 5.6 mm, center: [-59 mm, 95 mm])
     ring = head - bore
   }
   head = extrude(head_plan, 2 mm, down: true)
-  sketch stem_plan on yz(-120 mm) { stem = circle(d: 7.8 mm, center: [-67 mm, 95 mm]) }
+  sketch stem_plan on yz(-118 mm) { stem = circle(d: 7.8 mm, center: [-59 mm, 95 mm]) }
   stem = extrude(stem_plan, 16 mm)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])

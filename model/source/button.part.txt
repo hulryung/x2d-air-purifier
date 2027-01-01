@@ -5,7 +5,7 @@ part "LED 링 버튼" {
   color "#c9ccd0"
   designation "12 mm momentary push button, 3-6 V LED ring"
 
-  sketch head_plan on xz(86 mm) { head = circle(d: 14 mm, center: [22 mm, 49 mm]) }
+  sketch head_plan on xz(76 mm) { head = circle(d: 14 mm, center: [22 mm, 49 mm]) }
   head = extrude(head_plan, 2 mm)
   sketch lit_plan on head.front { lit = circle(d: 10 mm, center: [22 mm, 49 mm]) }
   lit = extrude(lit_plan, 0.6 mm)

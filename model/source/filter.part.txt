@@ -6,10 +6,10 @@ part "쏘렌토(MQ4)용 에어컨 필터" {
   designation "226 x 210 x 30 mm, 97133-L1100 호환"
 
   param thick = 30 mm in 28..35 mm "두께"
-  sketch plan on xz(2.3 mm) { o = rect(226 mm, 210 mm, center: [0, 121 mm]) }
+  sketch plan on xz(2.3 mm) { o = rect(226 mm, 210 mm, center: [0, 117 mm]) }
   media = extrude(plan, thick)
   // rough: pleats are only hinted at
-  sketch pleat_plan on media.front { p = repeat(rect(3 mm, 191 mm), at: row(from: [-99 mm, 121 mm], to: [99 mm, 121 mm], count: 23)) }
+  sketch pleat_plan on media.front { p = repeat(rect(3 mm, 191 mm), at: row(from: [-99 mm, 117 mm], to: [99 mm, 117 mm], count: 23)) }
   pleats = cut(pleat_plan, depth: 4 mm)
   color media.front "#f2f2ef"
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])

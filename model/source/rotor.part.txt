@@ -5,10 +5,10 @@ part "팬 날개" {
   material "PBT" (density: 1300 kg/m3)
   color "#5d6269"
 
-  sketch hub_plan on xz(79 mm) { hub = circle(d: 42 mm, center: [0, 143.5 mm]) }
+  sketch hub_plan on xz(69 mm) { hub = circle(d: 42 mm, center: [0, 142 mm]) }
   hub = extrude(hub_plan, 20.5 mm, down: true)
-  sketch b0 on xz(78 mm) { s = move(spin(slot(from: [18 mm, 0], to: [59 mm, 8 mm], width: 7 mm), count: 5), by: [0, 143.5 mm]) }
+  sketch b0 on xz(68 mm) { s = move(spin(slot(from: [18 mm, 0], to: [59 mm, 8 mm], width: 7 mm), count: 5), by: [0, 142 mm]) }
   blades = extrude(b0, 15 mm, down: true)
 
-  frame axle = place(origin: [0, -79 mm, 143.5 mm], z: [0, -1, 0])
+  frame axle = place(origin: [0, -69 mm, 142 mm], z: [0, -1, 0])
 }
