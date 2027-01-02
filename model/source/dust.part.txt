@@ -8,8 +8,8 @@ part "미세먼지 센서" {
   sketch plan on yz(74.4 mm) { body = rect(21 mm, 50 mm, center: [-62.5 mm, 54 mm], corner: 1 mm) }
   body = extrude(plan, 38 mm)
   // Air openings face the side wall
-  sketch port_plan on body.end { ports = repeat(circle(d: 9 mm), at: [[-62.5 mm, 42 mm], [-62.5 mm, 66 mm]]) }
-  ports = cut(port_plan, depth: 3 mm)
+  sketch port_plan on body.end { ports = circle(d: 18 mm, center: [-62.5 mm, 43.2 mm]) + repeat(circle(d: 3 mm), at: row(from: [-54.6 mm, 61 mm], to: [-54.6 mm, 73 mm], count: 4)) }
+  ports = cut(port_plan, depth: 2 mm)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

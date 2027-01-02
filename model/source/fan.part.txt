@@ -8,7 +8,7 @@ part "140 mm PWM 팬" {
   sketch frame_plan on xz(73 mm) {
     o = rect(140 mm, 140 mm, center: [0, 142 mm], corner: 7 mm)
     i = circle(d: 134 mm, center: [0, 142 mm])
-    holes = repeat(circle(d: 4.5 mm), at: grid(center: [0, 142 mm], count: [2, 2], step: [124.5 mm, 124.5 mm]))
+    holes = repeat(circle(d: 4.5 mm), at: grid(center: [0, 142 mm], count: [2, 2], step: [125 mm, 125 mm]))
     frame = o - i - holes
   }
   housing = extrude(frame_plan, 27 mm, down: true)

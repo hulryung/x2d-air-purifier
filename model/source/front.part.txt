@@ -17,11 +17,11 @@ part "앞 몸체" {
   sketch flute_plan on xz(76 mm) {
     lines = repeat(rect(3 mm, 236 mm), at: row(from: [-104 mm, 117 mm], to: [104 mm, 117 mm], count: 27))
     cover_seat = rect(150 mm, 150 mm, center: [0, 142 mm], corner: 20 mm)
-    panel = rect(85 mm, 40 mm, center: [0, 49 mm], corner: 8 mm)
+    panel = rect(85 mm, 40 mm, center: [-68.2 mm, 49 mm], corner: 8 mm)
     flutes = lines - cover_seat - panel
   }
   flutes = cut(flute_plan, depth: 1.2 mm)
-  fan_holes = hole(xz(76 mm), at: grid(center: [0, 142 mm], count: [2, 2], step: [124.5 mm, 124.5 mm]), d: 5.4 mm, depth: 4 mm)
+  fan_holes = hole(xz(76 mm), at: grid(center: [0, 142 mm], count: [2, 2], step: [124.8 mm, 124.8 mm]), d: 5.6 mm, depth: 4 mm)
   // Sloped ledge presses on the filter's edge through foam, and prints without supports
   sketch bottom_ledge_plan on yz { t = polygon([[-39 mm, 3 mm], [-39 mm, 20 mm], [-42 mm, 20 mm], [-59 mm, 3 mm]]) }
   bottom_ledge = extrude(bottom_ledge_plan, 222 mm, both: true)
@@ -31,26 +31,37 @@ part "앞 몸체" {
   left_ledge = extrude(left_ledge_plan, 220 mm, both: true)
   sketch right_ledge_plan on xy(117 mm) { t = polygon([[115 mm, -39 mm], [104.5 mm, -39 mm], [104.5 mm, -42 mm], [115 mm, -52.5 mm]]) }
   right_ledge = extrude(right_ledge_plan, 220 mm, both: true)
+  // Screwdriver access to the two left screws of the control board. Taped over after assembly.
+  driver_holes = hole(xz(54 mm), at: [[-110.7 mm, 26.5 mm], [-110.7 mm, 65.5 mm]], d: 6 mm, depth: 15 mm)
   // Columns for the long screws
   sketch column_plan on xz(39 mm) { c = repeat(rect(12 mm, 8.5 mm), at: [[-85 mm, 6.75 mm], [85 mm, 6.75 mm], [-85 mm, 227.25 mm], [85 mm, 227.25 mm]]) }
   columns = extrude(column_plan, 35 mm)
   screw_holes = hole(xz(76 mm), at: [[-85 mm, 6.2 mm], [85 mm, 6.2 mm], [-85 mm, 227.8 mm], [85 mm, 227.8 mm]], d: 3.4 mm, counterbore_d: 6.6 mm, counterbore_depth: 25 mm)
   // Window for the air quality screen
-  sketch screen_plan on xz(76 mm) { window = rect(25 mm, 14 mm, center: [-14 mm, 49 mm], corner: 1.5 mm) }
+  sketch screen_plan on xz(76 mm) { window = rect(25 mm, 14 mm, center: [-82.2 mm, 50.1 mm], corner: 1.5 mm) }
   screen_window = cut(screen_plan, depth: 4 mm)
-  sketch screen_rib_plan on xz(73 mm) { ribs = repeat(rect(1.6 mm, 26 mm), at: [[-29 mm, 48 mm], [1 mm, 48 mm]]) }
+  // why: the picture sits 4 mm behind the face, so a slope keeps its top lines in view from above
+  window_slope = chamfer(edges(screen_window.walls, body.front), 2 mm)
+  sketch screen_rib_plan on xz(73 mm) { ribs = repeat(rect(1.6 mm, 26 mm), at: [[-98.2 mm, 48 mm], [-66.2 mm, 48 mm]]) }
   screen_ribs = extrude(screen_rib_plan, 5 mm, down: true)
-  // Button with light ring
-  button_hole = hole(xz(76 mm), at: [22 mm, 49 mm], d: 12.2 mm, depth: 4 mm)
-  // Posts for the control board
-  sketch post_plan on xz(73 mm) { posts = repeat(circle(d: 6.5 mm), at: grid(center: [-72 mm, 49.5 mm], count: [2, 2], step: [54 mm, 34 mm])) }
-  posts = extrude(post_plan, 5 mm, down: true)
-  post_holes = hole(posts.end.near([-99 mm, -68 mm, 32.5 mm]), at: grid(center: [72 mm, 49.5 mm], count: [2, 2], step: [54 mm, 34 mm]), d: 2.1 mm, depth: 6 mm)
-  // 12 V power jack, and the cable of the backup temperature probe
-  jack_hole = hole(yz(-115 mm), at: [-59 mm, 95 mm], d: 8.2 mm, depth: 4 mm)
+  // Tip of the push button on the control board
+  button_hole = hole(xz(76 mm), at: [-46.2 mm, 49 mm], d: 5 mm, depth: 4 mm)
+  // 3 mm status light on the control board
+  light_hole = hole(xz(76 mm), at: [-35.2 mm, 49 mm], d: 3.6 mm, depth: 4 mm)
+  // Posts for the control board, which carries the screen, button and light
+  sketch post_plan on xz(73 mm) { posts = repeat(circle(d: 6.5 mm), at: grid(center: [-71.2 mm, 46 mm], count: [2, 2], step: [79 mm, 39 mm])) }
+  posts = extrude(post_plan, 6.3 mm, down: true)
+  // why: the two left posts stand almost against the wall, so they are joined to it
+  sketch bridge_plan on xz(73 mm) { bridges = repeat(rect(3.6 mm, 4 mm), at: [[-113.6 mm, 26.5 mm], [-113.6 mm, 65.5 mm]]) }
+  bridges = extrude(bridge_plan, 6.3 mm, down: true)
+  post_holes = hole(posts.end.near([-110.7 mm, -66.7 mm, 26.5 mm]), at: grid(center: [71.2 mm, 46 mm], count: [2, 2], step: [79 mm, 39 mm]), d: 2.1 mm, depth: 7 mm)
+  // The plug of the USB-C cable passes through the wall and meets the port at the board's edge
+  sketch usb_plan on yz(-115 mm) { plug = rect(8 mm, 13.6 mm, center: [-63.5 mm, 44 mm], corner: 3 mm) }
+  usb_opening = cut(usb_plan, depth: 4 mm)
+  // Cable of the backup temperature probe
   probe_hole = hole(yz(-115 mm), at: [-59 mm, 117 mm], d: 6 mm, depth: 4 mm)
   // why: the dust sensor breathes room air through these slots, kept apart from the filtered air by a foam ring.
-  sketch sensor_plan on yz(118 mm) { slots = repeat(slot(from: [-68.5 mm, 0], to: [-56.5 mm, 0], width: 3 mm), at: row(from: [0, 34 mm], to: [0, 74 mm], count: 8)) }
+  sketch sensor_plan on yz(118 mm) { slots = repeat(slot(from: [-70 mm, 0], to: [-54.5 mm, 0], width: 3 mm), at: row(from: [0, 34 mm], to: [0, 74 mm], count: 8)) }
   sensor_slots = cut(sensor_plan, depth: 4 mm)
 
   frame lid_heads = axis(screw_holes, at: screw_holes.counterbore_floor)
