@@ -6,22 +6,21 @@ part "제어 보드" {
   designation "86 x 46 mm custom PCB, ESP32-C3-WROOM-02 (hardware folder)"
 
   sketch pcb_plan on xz(66.7 mm) {
-    o = rect(86 mm, 46 mm, center: [-3 mm, 46 mm], corner: 2 mm)
-    holes = repeat(circle(d: 2.7 mm), at: grid(center: [-3 mm, 46 mm], count: [2, 2], step: [79 mm, 39 mm]))
+    o = rect(86 mm, 46 mm, center: [-71.2 mm, 46 mm], corner: 2 mm)
+    holes = repeat(circle(d: 2.7 mm), at: grid(center: [-71.2 mm, 46 mm], count: [2, 2], step: [79 mm, 39 mm]))
     // why: keeps the board away from the Wi-Fi antenna
-    notch = rect(20 mm, 6 mm, center: [10 mm, 25.4 mm])
+    notch = rect(20 mm, 6 mm, center: [-58.2 mm, 25.4 mm])
     pcb = o - holes - notch
   }
   pcb = extrude(pcb_plan, 1.6 mm, down: true)
-  sketch esp_plan on xz(65.1 mm) { esp = rect(18 mm, 20 mm, center: [10 mm, 33 mm]) }
+  sketch esp_plan on xz(65.1 mm) { esp = rect(18 mm, 20 mm, center: [-58.2 mm, 33 mm]) }
   esp = extrude(esp_plan, 3.2 mm, down: true)
-  sketch usb_plan on xz(65.1 mm) { usb = rect(7.4 mm, 9 mm, center: [-42.2 mm, 44 mm]) }
+  sketch usb_plan on xz(65.1 mm) { usb = rect(7.4 mm, 9 mm, center: [-110.4 mm, 44 mm]) }
   usb = extrude(usb_plan, 3.2 mm, down: true)
-  sketch header_plan on xz(65.1 mm) { header = rect(10.4 mm, 6 mm, center: [11.2 mm, 64.5 mm]) }
+  sketch header_plan on xz(65.1 mm) { header = rect(10.4 mm, 6 mm, center: [-57 mm, 64.5 mm]) }
   header = extrude(header_plan, 11.5 mm, down: true)
   sketch terminal_plan on xz(65.1 mm) {
-    power = rect(7.6 mm, 7.3 mm, center: [-41.6 mm, 56.8 mm])
-    probe = rect(10.8 mm, 7.6 mm, center: [-19.5 mm, 27.2 mm])
+    probe = rect(10.8 mm, 7.6 mm, center: [-87.7 mm, 27.2 mm])
   }
   terminals = extrude(terminal_plan, 9 mm, down: true)
   color esp.back "#c9ccd0"

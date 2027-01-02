@@ -50,6 +50,9 @@ static float readProbe() {
 static uint8_t fanPct = 0;
 static uint32_t rpm = 0, filterSec = 0;
 static bool stalled = false;
+static uint32_t vbusMv = 0;        // USB로 들어온 전압
+static bool powered() { return vbusMv >= VBUS_OK_MV; }
+static void readVbus() { vbusMv = analogReadMilliVolts(PIN_VBUS) * 122 / 22; }
 static volatile uint32_t pulses = 0;
 static void IRAM_ATTR onTach() { pulses++; }
 
@@ -126,6 +129,7 @@ static void drawScreen(uint32_t now) {
   oled.setFont(u8g2_font_helvR08_tr);
   const uint32_t left = (purifier.purgeLeft(now) + 999) / 1000;
   if (purifier.mode() == Mode::Overheat) strcpy(s, "TOO HOT - UNPLUG");
+  else if (!powered()) strcpy(s, "NEED 9V USB-C PD");
   else if (stalled) strcpy(s, "CHECK FAN");
   else if (purifier.mode() == Mode::Run) snprintf(s, sizeof s, "PRINTING  %u%%", fanPct);
   else if (purifier.mode() == Mode::Purge) snprintf(s, sizeof s, "CLEARING  %lu:%02lu", (unsigned long)(left / 60), (unsigned long)(left % 60));
@@ -241,6 +245,7 @@ static void showStatus() {
   const uint32_t left = purifier.purgeLeft(millis());
   if (left) row("남은 시간", String(left / 1000) + "초");
   row("팬", String(fanPct) + "% · " + String(rpm) + " rpm" + (stalled ? " · 팬이 돌지 않습니다" : ""));
+  row("USB 전원", String(vbusMv / 1000.0f, 1) + " V" + (powered() ? "" : " · 팬을 돌리려면 9V를 주는 USB PD 충전기(20W 이상)가 필요합니다"));
   row("프린터", purifier.linked() ? "연결됨" : isnan(probeC) ? "연결 안 됨 (온도 센서 없음)" : "연결 안 됨, 온도로 감지 중");
   if (purifier.linked() && r.chamber >= 0) row("챔버 (프린터 값)", String(r.chamber) + " °C");
   if (!isnan(probeC)) row("배기구 센서", String(probeC, 1) + " °C");
@@ -256,6 +261,8 @@ void setup() {
   ledcAttach(PIN_FAN_PWM, 25000, 10);
   setFan(0);
   Serial.begin(115200);
+  analogSetPinAttenuation(PIN_VBUS, ADC_11db);
+  readVbus();
   pinMode(PIN_BUTTON, INPUT_PULLUP);
   ledcAttach(PIN_LED, 1000, 8);
   pinMode(PIN_FAN_TACH, INPUT_PULLUP);
@@ -304,7 +311,7 @@ static bool buttonPressed(uint32_t now) {
 
 static void showLed(uint32_t now) {
   uint8_t v;
-  if (stalled || purifier.mode() == Mode::Overheat) v = (now / 150) % 2 ? 255 : 0;  // 빠르게 깜빡임: 팬 고장이나 과열
+  if (stalled || !powered() || purifier.mode() == Mode::Overheat) v = (now / 150) % 2 ? 255 : 0;  // 빠르게 깜빡임: 팬 고장, 과열, 충전기 전압 부족
   else if (purifier.mode() == Mode::Purge) v = 30 + 225 * (0.5f + 0.5f * sinf(now / 500.0f));  // 숨쉬기: 마지막 5분
   else if (purifier.mode() != Mode::Off) v = 255;                               // 켜짐: 정화 중
   else if (purifier.linked()) v = 12;                                           // 은은하게: 대기
@@ -336,6 +343,7 @@ void loop() {
     still = (fanPct >= 20 && rpm < 100) ? min(still + 1, 20) : 0;
     stalled = still >= 10;
 
+    readVbus();
     readVoc();
     drawScreen(now);
 
@@ -356,6 +364,7 @@ void loop() {
   in.press = buttonPressed(now);
   // 프린터 소식은 다른 태스크가 적으므로, now 뒤에 도착한 시각이 섞이지 않게 시계를 다시 읽습니다.
   fanPct = purifier.update(millis(), in);
+  if (!powered()) fanPct = 0;  // 팬 전원 회로가 꺼져 있습니다. 필터 시간도 세지 않습니다
   setFan(fanPct);
   readDust(now, fanPct > 0);
   showLed(now);
