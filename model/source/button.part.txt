@@ -1,17 +1,20 @@
 partdown 3
-part "LED 링 버튼" {
+part "누름 스위치와 상태 LED" {
   bought
-  material "304 stainless"
-  color "#c9ccd0"
-  designation "12 mm momentary push button, 3-6 V LED ring"
+  material "ABS"
+  color "#4b4f55"
+  designation "6 x 6 x 12 mm tact switch and 3 mm LED, soldered on the control board"
 
-  sketch head_plan on xz(76 mm) { head = circle(d: 14 mm, center: [22 mm, 49 mm]) }
-  head = extrude(head_plan, 2 mm)
-  sketch lit_plan on head.front { lit = circle(d: 10 mm, center: [22 mm, 49 mm]) }
-  lit = extrude(lit_plan, 0.6 mm)
-  sketch stem_plan on head.back { stem = circle(d: 11.8 mm, center: [-22 mm, 49 mm]) }
-  stem = extrude(stem_plan, 20 mm)
-  color lit.front "#63d6a0"
+  sketch body_plan on xz(66.7 mm) { body = rect(6 mm, 6 mm, center: [22 mm, 49 mm]) }
+  body = extrude(body_plan, 3.5 mm)
+  sketch stem_plan on xz(70.2 mm) { stem = circle(d: 3.5 mm, center: [22 mm, 49 mm]) }
+  stem = extrude(stem_plan, 8.5 mm)
+  sketch light_plan on xz(66.7 mm) { light = circle(d: 3 mm, center: [33 mm, 49 mm]) }
+  light = extrude(light_plan, 9.6 mm)
+  // why: the board joins the two, so a thin strip of it ties them into one part here
+  sketch strip_plan on xz(66.7 mm) { strip = rect(13 mm, 2 mm, center: [27.5 mm, 49 mm]) }
+  strip = extrude(strip_plan, 0.2 mm)
+  color light.front "#63d6a0"
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

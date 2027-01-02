@@ -2,12 +2,12 @@
 #pragma once
 #include <stdint.h>
 
-// ---- 핀 (ESP32-C3 SuperMini) ----
-constexpr int PIN_FAN_PWM = 4;    // 2N3904 베이스(1k)로. 트랜지스터가 신호를 뒤집습니다
+// ---- 핀 (hardware 폴더의 제어 보드, ESP32-C3-WROOM-02) ----
+constexpr int PIN_FAN_PWM = 4;    // MMBT3904 베이스(1k)로. 트랜지스터가 신호를 뒤집습니다
 constexpr int PIN_FAN_TACH = 5;   // 팬 3번 선, 3.3V로 10k 풀업
 constexpr int PIN_PROBE = 6;      // DS18B20 데이터, 3.3V로 4.7k 풀업
 constexpr int PIN_BUTTON = 7;     // 버튼, 반대쪽은 GND
-constexpr int PIN_LED = 10;       // 버튼 LED 링 (+), 220옴 직렬
+constexpr int PIN_LED = 10;       // 앞면 LED (+), 220옴 직렬
 constexpr int PIN_SDA = 1;        // 화면(0x3C)과 SGP40(0x59)
 constexpr int PIN_SCL = 3;
 constexpr int PIN_PMS_RX = 20;    // PMS5003의 TX(5번)에서 옵니다

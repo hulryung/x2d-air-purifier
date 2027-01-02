@@ -1,0 +1,9 @@
+Part,Designator,Description,Quantity
+3mm LED,D5,"3 mm LED, red/amber/green (Vf about 2 V), panel side",1
+12V IN,J1,3.5 mm 2P screw terminal (KF350-3.5-2P),1
+FAN,J2,"4-pin PC fan header, 2.54 mm",1
+DS18B20,J3,3.5 mm 3P screw terminal (KF350-3.5-3P),1
+OLED,J4,"0.96in SSD1306 I2C OLED, soldered on the panel side",1
+SGP40,J5,"SGP40 module, 4 wires or header",1
+PMS5003,J6,"PMS5003 cable, 4 wires or header",1
+POWER,SW1,"6x6x12 mm tact switch, panel side",1

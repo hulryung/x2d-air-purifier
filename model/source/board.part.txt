@@ -3,26 +3,31 @@ part "제어 보드" {
   bought
   material "FR4" (density: 1850 kg/m3)
   color "#2f7d5b"
-  designation "60 x 40 mm perfboard, ESP32-C3 SuperMini, 5 V buck, SGP40"
+  designation "86 x 46 mm custom PCB, ESP32-C3-WROOM-02 (hardware folder)"
 
-  sketch pcb_plan on xz(68 mm) {
-    o = rect(60 mm, 40 mm, center: [-72 mm, 49.5 mm], corner: 2 mm)
-    holes = repeat(circle(d: 2.4 mm), at: grid(center: [-72 mm, 49.5 mm], count: [2, 2], step: [54 mm, 34 mm]))
-    pcb = o - holes
+  sketch pcb_plan on xz(66.7 mm) {
+    o = rect(86 mm, 46 mm, center: [-3 mm, 46 mm], corner: 2 mm)
+    holes = repeat(circle(d: 2.7 mm), at: grid(center: [-3 mm, 46 mm], count: [2, 2], step: [79 mm, 39 mm]))
+    // why: keeps the board away from the Wi-Fi antenna
+    notch = rect(20 mm, 6 mm, center: [10 mm, 25.4 mm])
+    pcb = o - holes - notch
   }
   pcb = extrude(pcb_plan, 1.6 mm, down: true)
-  sketch esp_plan on xz(66.4 mm) { esp = rect(22.5 mm, 18 mm, center: [-84 mm, 54 mm]) }
-  esp = extrude(esp_plan, 4 mm, down: true)
-  sketch buck_plan on xz(66.4 mm) { buck = rect(22 mm, 17 mm, center: [-59 mm, 57 mm]) }
-  buck = extrude(buck_plan, 5 mm, down: true)
-  sketch header_plan on xz(66.4 mm) { header = rect(10 mm, 6 mm, center: [-57 mm, 41 mm]) }
-  header = extrude(header_plan, 11 mm, down: true)
-  sketch voc_plan on xz(66.4 mm) { voc = rect(15 mm, 11 mm, center: [-80 mm, 38 mm]) }
-  voc = extrude(voc_plan, 3 mm, down: true)
-  color voc.back "#7a4fa3"
-  color esp.back "#3b5f8f"
-  color buck.back "#3b5f8f"
+  sketch esp_plan on xz(65.1 mm) { esp = rect(18 mm, 20 mm, center: [10 mm, 33 mm]) }
+  esp = extrude(esp_plan, 3.2 mm, down: true)
+  sketch usb_plan on xz(65.1 mm) { usb = rect(7.4 mm, 9 mm, center: [-42.2 mm, 44 mm]) }
+  usb = extrude(usb_plan, 3.2 mm, down: true)
+  sketch header_plan on xz(65.1 mm) { header = rect(10.4 mm, 6 mm, center: [11.2 mm, 64.5 mm]) }
+  header = extrude(header_plan, 11.5 mm, down: true)
+  sketch terminal_plan on xz(65.1 mm) {
+    power = rect(7.6 mm, 7.3 mm, center: [-41.6 mm, 56.8 mm])
+    probe = rect(10.8 mm, 7.6 mm, center: [-19.5 mm, 27.2 mm])
+  }
+  terminals = extrude(terminal_plan, 9 mm, down: true)
+  color esp.back "#c9ccd0"
+  color usb.back "#c9ccd0"
   color header.back "#f2f2ef"
+  color terminals.back "#3f8f5f"
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

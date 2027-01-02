@@ -1,4 +1,4 @@
-// X2D 연동 공기청정기. ESP32-C3 SuperMini
+// X2D 연동 공기청정기. ESP32-C3
 // 프린터 상태는 읽기만 하고, 프린터에 동작 명령은 보내지 않습니다.
 #include <Arduino.h>
 #include <ArduinoOTA.h>

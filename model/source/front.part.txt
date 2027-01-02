@@ -40,12 +40,14 @@ part "앞 몸체" {
   screen_window = cut(screen_plan, depth: 4 mm)
   sketch screen_rib_plan on xz(73 mm) { ribs = repeat(rect(1.6 mm, 26 mm), at: [[-29 mm, 48 mm], [1 mm, 48 mm]]) }
   screen_ribs = extrude(screen_rib_plan, 5 mm, down: true)
-  // Button with light ring
-  button_hole = hole(xz(76 mm), at: [22 mm, 49 mm], d: 12.2 mm, depth: 4 mm)
-  // Posts for the control board
-  sketch post_plan on xz(73 mm) { posts = repeat(circle(d: 6.5 mm), at: grid(center: [-72 mm, 49.5 mm], count: [2, 2], step: [54 mm, 34 mm])) }
-  posts = extrude(post_plan, 5 mm, down: true)
-  post_holes = hole(posts.end.near([-99 mm, -68 mm, 32.5 mm]), at: grid(center: [72 mm, 49.5 mm], count: [2, 2], step: [54 mm, 34 mm]), d: 2.1 mm, depth: 6 mm)
+  // Tip of the push button on the control board
+  button_hole = hole(xz(76 mm), at: [22 mm, 49 mm], d: 4.6 mm, depth: 4 mm)
+  // 3 mm status light on the control board
+  light_hole = hole(xz(76 mm), at: [33 mm, 49 mm], d: 3.2 mm, depth: 4 mm)
+  // Posts for the control board, which carries the screen, button and light
+  sketch post_plan on xz(73 mm) { posts = repeat(circle(d: 6.5 mm), at: grid(center: [-3 mm, 46 mm], count: [2, 2], step: [79 mm, 39 mm])) }
+  posts = extrude(post_plan, 6.3 mm, down: true)
+  post_holes = hole(posts.end.near([-42.5 mm, -66.7 mm, 26.5 mm]), at: grid(center: [3 mm, 46 mm], count: [2, 2], step: [79 mm, 39 mm]), d: 2.1 mm, depth: 7 mm)
   // 12 V power jack, and the cable of the backup temperature probe
   jack_hole = hole(yz(-115 mm), at: [-59 mm, 95 mm], d: 8.2 mm, depth: 4 mm)
   probe_hole = hole(yz(-115 mm), at: [-59 mm, 117 mm], d: 6 mm, depth: 4 mm)
