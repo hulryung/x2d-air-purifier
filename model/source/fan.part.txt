@@ -3,7 +3,7 @@ part "140 mm PWM 팬" {
   bought
   material "PBT" (density: 1300 kg/m3)
   color "#4b4f55"
-  designation "ARCTIC P14 PWM, 12 V 4-pin"
+  designation "ARCTIC P14 Max, 12 V 4-pin PWM"
 
   sketch frame_plan on xz(73 mm) {
     o = rect(140 mm, 140 mm, center: [0, 142 mm], corner: 7 mm)

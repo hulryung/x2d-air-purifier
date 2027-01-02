@@ -16,8 +16,9 @@ constexpr int PIN_PMS_SET = 21;   // PMS5003의 SET(3번), LOW면 잠듭니다
 // ---- 동작 ----
 constexpr uint32_t PURGE_MS = 5UL * 60 * 1000;         // 출력이 끝난 뒤 더 도는 시간
 constexpr uint32_t MANUAL_MS = 30UL * 60 * 1000;       // 버튼으로 켰을 때 도는 시간
+// P14 Max 기준입니다. 분당 400~2800회 돌고, 3% 아래에서는 멈춥니다. 시끄러우면 FAN_COOL과 FAN_PURGE를 낮추세요.
 constexpr uint8_t FAN_COOL = 70;    // % PLA, PETG, TPU 출력 중
-constexpr uint8_t FAN_HOT = 35;     // % ABS, ASA, PC, PA 출력 중 (챔버 열을 덜 뺏도록)
+constexpr uint8_t FAN_HOT = 27;     // % ABS, ASA, PC, PA 출력 중 (챔버 열을 덜 뺏도록)
 constexpr uint8_t FAN_PURGE = 100;  // % 마지막 5분과 수동
 constexpr float HOT_BED_C = 80;     // 베드 목표가 이 온도 이상이면 ABS 계열로 봅니다
 
