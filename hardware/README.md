@@ -11,7 +11,7 @@ ESP32-C3, 전원 회로, 팬 구동, 센서 커넥터를 한 장에 모은 86 x 
 ## 파일
 
 - `x2d-purifier-board.kicad_pro`, `.kicad_sch`, `.kicad_pcb`: KiCad 원본
-- `schematic.pdf`: 회로도
+- `schematic.pdf`: 회로도. 윗줄은 전원이 왼쪽에서 오른쪽으로 흐르고(12 V 입력, 5 V, 3.3 V), 아래는 USB, ESP32-C3, 팬, 앞 패널, 센서 블록입니다. 블록 사이의 신호는 방향이 있는 이름표로 이어집니다.
 - `fab/gerber.zip`: 기판 제작 파일
 - `fab/bom-assembly.csv`, `fab/cpl-assembly.csv`: SMD 조립용 부품표와 위치표 (LCSC 부품 번호 포함)
 - `fab/bom-hand-solder.csv`: 직접 납땜할 부품
